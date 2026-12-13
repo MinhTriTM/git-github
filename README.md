@@ -48,3 +48,5 @@ Fork repo, tạo nhánh `feat/...` hoặc `fix/...`, commit theo Conventional Co
 ## Giấy phép
 
 MIT — xem [LICENSE](LICENSE).
+
+<!-- kich hoat lai trien khai Pages sau loi deploy tam thoi 14/12/2026 -->
