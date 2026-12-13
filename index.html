@@ -344,6 +344,18 @@
       .rm-feedback.good { background: var(--ok-soft); }
       .rm-feedback.wrong { background: var(--bad-soft); }
       .rm-feedback.warn { background: var(--warn-soft); }
+
+      /* ---------- Tra cứu nhanh ---------- */
+      .cs-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+      .cs-search { flex: 1; min-width: 220px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; background: var(--surface); color: inherit; }
+      .cs-cats { display: flex; flex-wrap: wrap; gap: 8px; }
+      .cs-cat { padding: 7px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 13.5px; font-weight: 600; }
+      .cs-cat.active { background: var(--navy); color: var(--navy-ink); border-color: var(--navy); }
+      .cs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px,100%), 1fr)); gap: 14px; }
+      .cs-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow); }
+      .cs-item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+      .cs-badge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+      .cs-desc { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.45; }
     </style>
   </head>
   <body>
@@ -351,7 +363,7 @@
     <div class="wrap">
       <header class="statsbar">
         <h1>Thực hành Git &amp; GitHub</h1>
-        <p class="sub">Lộ trình thật 13 nhiệm vụ · 100 bài tập · 300 luyện lệnh · 600 trắc nghiệm · ôn câu sai · thi thử có giờ. Tiến độ lưu trên trình duyệt này.</p>
+        <p class="sub">Lộ trình thật 13 nhiệm vụ · 100 bài tập · 300 luyện lệnh · 600 trắc nghiệm · ôn câu sai · thi thử có giờ · tra cứu nhanh · <a href="slides.html" style="color:inherit;font-weight:700">slide báo cáo 86 trang</a>. Tiến độ lưu trên trình duyệt này.</p>
         <div class="chips" id="chips"></div>
       </header>
 
@@ -361,6 +373,7 @@
         <button role="tab" data-tab="exercises" aria-selected="false">Bài tập</button>
         <button role="tab" data-tab="drills" aria-selected="false">Luyện lệnh</button>
         <button role="tab" data-tab="quiz" aria-selected="false">Trắc nghiệm</button>
+        <button role="tab" data-tab="cheatsheet" aria-selected="false">Tra cứu nhanh</button>
       </nav>
 
       <section class="tab active" id="tab-dashboard" role="tabpanel"><div class="card"><p class="empty" id="bank-loading">Đang tải ngân hàng câu hỏi từ assets/practice-data.json…</p></div></section>
@@ -368,6 +381,7 @@
       <section class="tab" id="tab-exercises" role="tabpanel"><div class="card"><p class="empty">Đang tải ngân hàng câu hỏi…</p></div></section>
       <section class="tab" id="tab-drills" role="tabpanel"><div class="card"><p class="empty">Đang tải ngân hàng câu hỏi…</p></div></section>
       <section class="tab" id="tab-quiz" role="tabpanel"><div class="card"><p class="empty">Đang tải ngân hàng câu hỏi…</p></div></section>
+      <section class="tab" id="tab-cheatsheet" role="tabpanel"></section>
     </div>
 
     <script>
@@ -492,7 +506,7 @@
       var tabBtns = document.querySelectorAll("nav.tabs button");
       function goTab(name, openExerciseIdx) {
         tabBtns.forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === name ? "true" : "false"); });
-        ["dashboard", "roadmap", "exercises", "drills", "quiz"].forEach(function (t) {
+        ["dashboard", "roadmap", "exercises", "drills", "quiz", "cheatsheet"].forEach(function (t) {
           el("tab-" + t).classList.toggle("active", t === name);
         });
         if (name === "exercises" && openExerciseIdx != null) {
@@ -1640,6 +1654,65 @@
         }
       });
 
+      /* ---------- Tab Tra cứu nhanh (Cheat Sheet) ---------- */
+      var CS_ITEMS = [
+        { cat: "Cấu hình & SSH", title: "Khai báo danh tính & nhánh mặc định", cmd: 'git config --global user.name "Nguyen Van A"\ngit config --global user.email "a@gmail.com"\ngit config --global init.defaultBranch main', desc: "Thiết lập bắt buộc lần đầu sau khi cài Git; email cần khớp tài khoản GitHub." },
+        { cat: "Cấu hình & SSH", title: "Chuẩn hóa xuống dòng & tiếng Việt UTF-8", cmd: "git config --global core.autocrlf true\ngit config --global core.quotepath false\ngit config --global core.editor \"code --wait\"", desc: "Tránh lỗi CRLF/LF trên Windows (macOS/Linux dùng input) và hiển thị đúng tên file có dấu." },
+        { cat: "Cấu hình & SSH", title: "Tạo & kiểm tra SSH Key (Ed25519)", cmd: 'ssh-keygen -t ed25519 -C "a@gmail.com"\ncat ~/.ssh/id_ed25519.pub\nssh -T git@github.com', desc: "Dán nội dung tệp .pub vào GitHub Settings → SSH and GPG keys để push không cần đăng nhập lại." },
+        { cat: "Cấu hình & SSH", title: "Cấu hình nâng cao (Verified, autoSetupRemote, rerere)", cmd: "git config --global push.autoSetupRemote true\ngit config --global fetch.prune true\ngit config --global rerere.enabled true\ngit config --global merge.conflictstyle zdiff3", desc: "Tự tạo tracking nhánh remote, tự dọn nhánh đã xóa, ghi nhớ cách gỡ conflict và hiển thị diff 3 chiều." },
+        { cat: "Lệnh cơ bản", title: "Chu trình lưu phiên bản hằng ngày", cmd: 'git status\ngit diff\ngit add .\ngit commit -m "feat: mo ta ngan gon"\ngit push origin main', desc: "Kiểm tra trạng thái, xem thay đổi, đưa vào staging, chốt snapshot và đồng bộ lên GitHub." },
+        { cat: "Lệnh cơ bản", title: "Đưa từng đoạn nhỏ vào Staging & sửa commit gần nhất", cmd: 'git add -p\ngit commit --amend -m "feat: cap nhat mo ta"', desc: "Tách thay đổi trong cùng một file thành nhiều commit sạch; chỉ dùng --amend khi chưa push." },
+        { cat: "Nhánh & Merge", title: "Tạo nhánh, gộp nhánh & dọn nhánh cũ", cmd: "git switch -c feature/dang-nhap\ngit switch main && git pull\ngit merge feature/dang-nhap\ngit branch -d feature/dang-nhap", desc: "Quy trình chuẩn GitHub Flow: mỗi tính năng một nhánh, cập nhật main trước khi gộp." },
+        { cat: "Nhánh & Merge", title: "Cherry-pick & Interactive Rebase", cmd: "git cherry-pick <ma-hash>\ngit rebase -i HEAD~3", desc: "Bốc một commit cụ thể từ nhánh khác hoặc gộp (squash)/đổi tên chuỗi commit cục bộ." },
+        { cat: "Nhánh & Merge", title: "Lưu tạm Stash & Đa thư mục Worktree", cmd: 'git stash push -m "dang lam do"\ngit stash pop\ngit worktree add ../du-an-hotfix main', desc: "Chuyển việc khẩn cấp không cần commit dở dang, hoặc mở song song nhiều nhánh ở nhiều thư mục." },
+        { cat: "Hoàn tác & Cứu hộ", title: "Hoàn tác chưa commit (restore)", cmd: "git restore <ten-file>\ngit restore --staged <ten-file>", desc: "Khôi phục file đã sửa ở Working Directory hoặc rút file đã lỡ git add ra khỏi Staging Area." },
+        { cat: "Hoàn tác & Cứu hộ", title: "Hoàn tác an toàn đã push (revert) vs cục bộ (reset)", cmd: "git revert <ma-hash>\ngit reset --soft HEAD~1", desc: "Đã push lên nhánh chung bắt buộc dùng revert; reset chỉ dùng trên máy cục bộ." },
+        { cat: "Hoàn tác & Cứu hộ", title: "Khôi phục commit thất lạc & truy vết lỗi", cmd: "git reflog\ngit branch cuu-ho <ma-hash>\ngit bisect start\ngit blame <ten-file>", desc: "Tìm lại commit sau khi reset --hard bằng reflog; tìm commit gây lỗi theo tìm kiếm nhị phân bằng bisect." },
+        { cat: "Fork & GitHub", title: "Đồng bộ bản Fork với kho gốc (Upstream)", cmd: "git remote add upstream <url-repo-goc>\ngit fetch upstream\ngit switch main && git merge upstream/main\ngit push origin main", desc: "Giữ bản Fork luôn cập nhật với dự án gốc trước khi tạo nhánh mới và gửi Pull Request." },
+        { cat: "Fork & GitHub", title: "Gắn Annotated Tag & đẩy bản phát hành", cmd: 'git tag -a v1.0.0 -m "Phat hanh 1.0.0"\ngit push origin v1.0.0', desc: "Đánh dấu phiên bản theo Semantic Versioning (MAJOR.MINOR.PATCH) để tạo GitHub Release." },
+        { cat: "Xử lý lỗi", title: "Gỡ file đã lỡ commit khỏi theo dõi (.gitignore)", cmd: 'git rm --cached .env\necho ".env" >> .gitignore\ngit commit -m "chore: ngung theo doi file .env"', desc: "Lưu ý: nếu tệp chứa API key đã push lên GitHub, phải thu hồi và đổi key ngay lập tức." },
+        { cat: "Xử lý lỗi", title: "Thoát Vim & hủy Merge bị xung đột", cmd: "# Trong Vim: bấm Esc → gõ :wq → Enter\ngit merge --abort\ngit pull --rebase origin main", desc: "Xử lý nhanh khi quên cờ -m lúc commit, gặp conflict phức tạp hoặc push bị từ chối (non-fast-forward)." }
+      ];
+      var csFilter = "Tất cả", csQuery = "";
+      function renderCheatSheet() {
+        var cats = ["Tất cả", "Cấu hình & SSH", "Lệnh cơ bản", "Nhánh & Merge", "Hoàn tác & Cứu hộ", "Fork & GitHub", "Xử lý lỗi"];
+        var q = csQuery.trim().toLowerCase();
+        var filtered = CS_ITEMS.filter(function (it) {
+          var okCat = csFilter === "Tất cả" || it.cat === csFilter;
+          var okQ = !q || (it.title + " " + it.cmd + " " + it.desc + " " + it.cat).toLowerCase().indexOf(q) !== -1;
+          return okCat && okQ;
+        });
+        var h = '<h2 class="sec">Tra cứu nhanh — Lệnh, Cấu hình &amp; Xử lý lỗi (' + filtered.length + '/' + CS_ITEMS.length + ')</h2>' +
+          '<p class="lead">Tìm nhanh lệnh Git/GitHub cần dùng trong lúc thực hành và bấm <b>Chép</b> để dán vào Terminal.</p>' +
+          '<div class="cs-bar"><input class="cs-search" id="cs-search" type="search" placeholder="Tìm nhanh: ssh, fork, rebase, revert, reflog, vim..." value="' + esc(csQuery) + '"/>' +
+          '<div class="cs-cats">' + cats.map(function (c) {
+            return '<button type="button" class="cs-cat' + (c === csFilter ? " active" : "") + '" data-cscat="' + esc(c) + '">' + esc(c) + '</button>';
+          }).join("") + '</div></div>';
+        if (!filtered.length) {
+          h += '<div class="card"><p class="empty">Không tìm thấy lệnh khớp từ khóa "' + esc(csQuery) + '".</p></div>';
+        } else {
+          h += '<div class="cs-grid">' + filtered.map(function (it, idx) {
+            return '<div class="cs-item"><div class="cs-item-head"><b>' + esc(it.title) + '</b><span class="cs-badge">' + esc(it.cat) + '</span></div>' +
+              '<p class="cs-desc">' + esc(it.desc) + '</p>' +
+              '<div class="copyrow"><div class="cmdblock">' + esc(it.cmd) + '</div><button type="button" class="btn small" data-cscopy="' + idx + '">Chép</button></div></div>';
+          }).join("") + '</div>';
+        }
+        el("tab-cheatsheet").innerHTML = h;
+        var inp = el("cs-search");
+        if (inp) {
+          inp.addEventListener("input", function () { csQuery = inp.value; renderCheatSheet(); var n = el("cs-search"); if (n) { n.focus(); n.setSelectionRange(csQuery.length, csQuery.length); } });
+        }
+        el("tab-cheatsheet").querySelectorAll("[data-cscat]").forEach(function (b) {
+          b.addEventListener("click", function () { csFilter = b.getAttribute("data-cscat"); renderCheatSheet(); });
+        });
+        el("tab-cheatsheet").querySelectorAll("[data-cscopy]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var it = filtered[parseInt(b.getAttribute("data-cscopy"), 10)];
+            if (it) copyBlock("cs-" + it.title, it.cmd, b);
+          });
+        });
+      }
+
       /* ---------- Init ---------- */
       function renderAll() {
         renderChips();
@@ -1648,8 +1721,9 @@
         renderExercises();
         renderDrills();
         renderQuiz();
+        renderCheatSheet();
       }
-      renderRoadmap(); // lộ trình render độc lập, kể cả khi ngân hàng JSON lỗi tải
+      renderRoadmap(); renderCheatSheet(); // lộ trình render độc lập, kể cả khi ngân hàng JSON lỗi tải
       loadBank();
     </script>
   </body>
