@@ -4,8 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Web thực hành Git và GitHub: lộ trình thật 13 nhiệm vụ, 100 bài tập, 300 luyện lệnh, 600 trắc nghiệm, ôn câu sai và thi thử có giờ." />
+    <meta name="theme-color" content="#0e2c4e" />
     <link rel="icon" href="data:," />
-    <title>Web Thực Hành Git &amp; GitHub — Bản tĩnh cho GitHub Pages</title>
+    <title>Web Thực Hành Git &amp; GitHub</title>
     <style>
       :root {
         --bg: #f4f6f8;
@@ -261,28 +263,32 @@
       .misslist li { margin: 5px 0; }
       .empty { color: var(--muted); padding: 8px 0; }
 
-      /* ---------- Deploy guide ---------- */
       .copyrow { display: flex; gap: 8px; align-items: flex-start; }
       .copyrow .cmdblock { flex: 1; margin: 0; }
       .copyrow .btn { flex: none; }
-      table.dns { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0; }
-      table.dns th, table.dns td { text-align: left; padding: 8px 10px; border: 1px solid var(--line); }
-      table.dns th { background: var(--surface-2); }
-      table.dns td code { font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; overflow-wrap: anywhere; }
-      ul.checklist { list-style: none; margin: 8px 0; padding: 0; }
-      ul.checklist li { padding: 8px 0 8px 34px; position: relative; border-bottom: 1px solid var(--line); }
-      ul.checklist li:last-child { border-bottom: none; }
-      ul.checklist li::before {
-        content: ""; position: absolute; left: 2px; top: 10px; width: 18px; height: 18px;
-        border: 2px solid var(--muted); border-radius: 5px;
-      }
-      .notebox { background: var(--warn-soft); border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
-      .okbox { background: var(--ok-soft); border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
       .muted { color: var(--muted); }
       .small { font-size: 14px; }
       .mt { margin-top: 14px; }
       .hidden { display: none !important; }
       @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .skiplink { position: absolute; left: -9999px; top: 0; background: var(--navy); color: #fff; padding: 10px 16px; z-index: 50; }
+      .skiplink:focus { left: 8px; top: 8px; }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+      .badge { border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; }
+      .badge.got { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+      .badge.locked { opacity: .55; }
+      .timer { font-variant-numeric: tabular-nums; font-weight: 800; }
+      .timer.low { color: var(--bad); }
+      details.guide summary { cursor: pointer; font-weight: 700; min-height: 40px; }
+      .tablewrap { overflow-x: auto; }
+      @media (max-width: 640px) {
+        nav.tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+        nav.tabs button { flex: none; }
+        .statsbar h1 { font-size: 20px; }
+        .term .inrow { flex-wrap: wrap; }
+        .term input { flex-basis: calc(100% - 24px); }
+      }
 
       /* ---------- Roadmap (Lộ trình thật) ---------- */
       .rm-progress-num { font-size: 30px; font-weight: 700; line-height: 1.1; color: var(--navy); }
@@ -341,10 +347,11 @@
     </style>
   </head>
   <body>
+    <a class="skiplink" href="#tab-dashboard">Bỏ qua tới nội dung</a>
     <div class="wrap">
       <header class="statsbar">
         <h1>Thực hành Git &amp; GitHub</h1>
-        <p class="sub">1000 mục từ Cẩm nang Git &amp; GitHub: 100 bài tập · 300 luyện lệnh · 600 trắc nghiệm. Ngân hàng câu hỏi lưu trong file JSON riêng <b>assets/practice-data.json</b> — muốn thêm/sửa câu chỉ cần sửa file đó. Tiến độ lưu trên trình duyệt này (localStorage).</p>
+        <p class="sub">Lộ trình thật 13 nhiệm vụ · 100 bài tập · 300 luyện lệnh · 600 trắc nghiệm · ôn câu sai · thi thử có giờ. Tiến độ lưu trên trình duyệt này.</p>
         <div class="chips" id="chips"></div>
       </header>
 
@@ -354,7 +361,6 @@
         <button role="tab" data-tab="exercises" aria-selected="false">Bài tập</button>
         <button role="tab" data-tab="drills" aria-selected="false">Luyện lệnh</button>
         <button role="tab" data-tab="quiz" aria-selected="false">Trắc nghiệm</button>
-        <button role="tab" data-tab="deploy" aria-selected="false">Triển khai Pages</button>
       </nav>
 
       <section class="tab active" id="tab-dashboard" role="tabpanel"><div class="card"><p class="empty" id="bank-loading">Đang tải ngân hàng câu hỏi từ assets/practice-data.json…</p></div></section>
@@ -362,7 +368,6 @@
       <section class="tab" id="tab-exercises" role="tabpanel"><div class="card"><p class="empty">Đang tải ngân hàng câu hỏi…</p></div></section>
       <section class="tab" id="tab-drills" role="tabpanel"><div class="card"><p class="empty">Đang tải ngân hàng câu hỏi…</p></div></section>
       <section class="tab" id="tab-quiz" role="tabpanel"><div class="card"><p class="empty">Đang tải ngân hàng câu hỏi…</p></div></section>
-      <section class="tab" id="tab-deploy" role="tabpanel"></section>
     </div>
 
     <script>
@@ -386,7 +391,7 @@
         QUIZ = DATA.quiz;
       }
       function loadBank() {
-        fetch("assets/practice-data.json", { cache: "no-cache" })
+        fetch("assets/practice-data.json")
           .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
           .then(function (data) {
             if (!data || !Array.isArray(data.exercises) || !Array.isArray(data.appendix) || !Array.isArray(data.drills) || !Array.isArray(data.quiz)) throw new Error("JSON sai cấu trúc");
@@ -411,7 +416,8 @@
         return {
           exercises: {},           // idx -> {status, steps:[bool], note}
           drills: {},              // idx -> {attempts, correct}
-          quizAttempts: [],        // {score, total, date}
+          quizAttempts: [],        // {score, total, date, mode}
+          quizWrong: {},           // idx -> {wrong, correct} để ôn câu sai
           settings: { exBatchSize: 5, drillCount: 10, quizCount: 10 },
           batch: null,             // {ids:[idx]}
           exView: "batch"
@@ -426,6 +432,7 @@
           b.exercises = s.exercises || {};
           b.drills = s.drills || {};
           b.quizAttempts = Array.isArray(s.quizAttempts) ? s.quizAttempts : [];
+          b.quizWrong = s.quizWrong || {};
           if (s.settings) { for (var k in b.settings) if (s.settings[k] != null) b.settings[k] = s.settings[k]; }
           b.batch = s.batch || null;
           b.exView = s.exView === "all" ? "all" : "batch";
@@ -485,7 +492,7 @@
       var tabBtns = document.querySelectorAll("nav.tabs button");
       function goTab(name, openExerciseIdx) {
         tabBtns.forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === name ? "true" : "false"); });
-        ["dashboard", "roadmap", "exercises", "drills", "quiz", "deploy"].forEach(function (t) {
+        ["dashboard", "roadmap", "exercises", "drills", "quiz"].forEach(function (t) {
           el("tab-" + t).classList.toggle("active", t === name);
         });
         if (name === "exercises" && openExerciseIdx != null) {
@@ -523,6 +530,36 @@
           '<span class="chip">Lệnh đã đúng <b>' + t.dCorrect + '/' + DRILLS.length + '</b></span>' +
           '<span class="chip">Trắc nghiệm cao nhất <b>' + (t.best ? t.best.score + '/' + t.best.total : "—") + '</b></span>' +
           '<span class="chip">Ngân hàng <b>' + (EXERCISES.length + DRILLS.length + QUIZ.length) + ' mục</b></span>';
+      }
+
+      function missedDrills() {
+        var out = [];
+        DRILLS.forEach(function (_, i) { var d = drillState(i); if (d.attempts > 0 && !d.correct) out.push(i); });
+        return out;
+      }
+      function missedQuiz() {
+        var out = [];
+        Object.keys(state.quizWrong || {}).forEach(function (k) {
+          var w = state.quizWrong[k];
+          if (w && w.wrong > (w.correct || 0)) out.push(parseInt(k, 10));
+        });
+        return out.filter(function (i) { return i >= 0 && i < QUIZ.length; });
+      }
+      function badgesHtml(t) {
+        var rmDone = 0;
+        try { rmDone = RM_MISSIONS.filter(function (_, i) { return rmMissionDone(i); }).length; } catch (e) {}
+        var bestPct = t.best ? pct(t.best.score, t.best.total) : 0;
+        var list = [
+          ["Khởi động lộ trình", rmDone >= 1], ["Nửa lộ trình thật", rmDone >= 7], ["Tốt nghiệp lộ trình", rmDone >= 13],
+          ["10 bài tập xong", t.exDone >= 10], ["50 bài tập xong", t.exDone >= 50], ["100 bài tập xong", t.exDone >= 100],
+          ["25 lệnh đúng", t.dCorrect >= 25], ["100 lệnh đúng", t.dCorrect >= 100], ["300 lệnh đúng", t.dCorrect >= 300],
+          ["Trắc nghiệm 80%+", bestPct >= 80], ["Trắc nghiệm 100%", bestPct >= 100],
+          ["5 lượt trắc nghiệm", state.quizAttempts.length >= 5]
+        ];
+        var got = list.filter(function (b) { return b[1]; }).length;
+        return '<div class="card"><h3 class="sec" style="margin-top:0">Thành tích ' + got + '/' + list.length + '</h3><div class="badges">' +
+          list.map(function (b) { return '<span class="badge ' + (b[1] ? "got" : "locked") + '">' + (b[1] ? "✓ " : "") + esc(b[0]) + '</span>'; }).join("") +
+          '</div></div>';
       }
 
       /* ---------- Dashboard ---------- */
@@ -586,19 +623,32 @@
           var avg = Math.round((sum / state.quizAttempts.length) * 100);
           var last = state.quizAttempts[state.quizAttempts.length - 1];
           h += '<p class="lead">Điểm cao nhất <b>' + t.best.score + '/' + t.best.total + '</b> · lượt gần nhất <b>' + last.score + '/' + last.total + '</b> · tỉ lệ đúng trung bình <b>' + avg + '%</b> qua ' + state.quizAttempts.length + ' lượt.</p>';
-          h += '<table class="hist"><tr><th>Lượt</th><th>Điểm</th><th>Thời gian</th></tr>';
+          h += '<div class="tablewrap"><table class="hist"><tr><th>Lượt</th><th>Điểm</th><th>Thời gian</th></tr>';
           state.quizAttempts.slice(-5).reverse().forEach(function (a) {
             h += '<tr><td>' + esc(fmtDate(a.date)) + '</td><td><b>' + a.score + '/' + a.total + '</b></td><td>' + pct(a.score, a.total) + '%</td></tr>';
           });
-          h += '</table>';
+          h += '</table></div>';
         } else {
           h += '<p class="muted">Chưa có lượt trắc nghiệm nào.</p>';
         }
         h += '</div>';
 
+        h += badgesHtml(t);
+        var md = missedDrills(), mq = missedQuiz();
+        h += '<div class="card"><h3 class="sec" style="margin-top:0">Ôn câu sai</h3>' +
+          '<p class="lead">Luyện lệnh chưa đúng: <b>' + md.length + '</b> câu · Trắc nghiệm hay sai: <b>' + mq.length + '</b> câu. Ôn đúng các câu này hiệu quả hơn làm ngẫu nhiên.</p>' +
+          '<div class="btnrow"><button class="btn navy" id="dash-review-drills" ' + (md.length ? "" : "disabled") + '>Ôn lệnh chưa đúng</button>' +
+          '<button class="btn navy" id="dash-review-quiz" ' + (mq.length ? "" : "disabled") + '>Ôn trắc nghiệm hay sai</button>' +
+          '<button class="btn primary" id="dash-exam">Thi thử 20 câu · 15 phút</button></div></div>';
+        h += '<div class="card"><details class="guide"><summary>Hướng dẫn giáo viên / người hướng dẫn</summary>' +
+          '<ul class="tight"><li>Cho lớp làm <b>Lộ trình thật</b> theo thứ tự 13 nhiệm vụ, mỗi nhiệm vụ làm hai lần: thử trên web rồi làm lại trên Git/GitHub thật, tick đủ 3 tiêu chí mới qua nhiệm vụ sau.</li>' +
+          '<li>Bài tập theo lượt 5 bài/tuần; luyện lệnh 10 câu đầu giờ; trắc nghiệm dùng chế độ thi thử 20 câu 15 phút để kiểm tra nhanh.</li>' +
+          '<li>Thu tiến độ: học viên bấm <b>Xuất tiến độ (JSON)</b> ở dưới và nộp file; giáo viên nhập file để xem Dashboard của từng em.</li>' +
+          '<li>Phím tắt: mũi tên trái/phải chuyển tab khi đang ở thanh tab; phím 1–4 chọn đáp án trắc nghiệm; Enter chấm luyện lệnh.</li></ul></details></div>';
+
         // Data management
         h += '<div class="card"><h3 class="sec" style="margin-top:0">Dữ liệu tiến độ</h3>' +
-          '<p class="lead">Tiến độ nằm trong localStorage của trình duyệt này, theo từng tên miền — bản trên Muse và bản trên git-github.minhtritm.id.vn không tự đồng bộ. Dùng Xuất / Nhập để mang tiến độ sang.</p>' +
+          '<p class="lead">Tiến độ nằm trong localStorage của trình duyệt này, theo từng tên miền — mỗi tên miền một bản riêng, không tự đồng bộ. Dùng Xuất / Nhập để mang tiến độ sang máy hoặc tên miền khác.</p>' +
           '<div class="btnrow"><button class="btn" id="btn-export">Xuất tiến độ (JSON)</button>' +
           '<button class="btn" id="btn-import">Nhập tiến độ</button>' +
           '<input type="file" id="file-import" accept="application/json,.json" class="hidden" />' +
@@ -611,6 +661,9 @@
         document.querySelectorAll("[data-goto]").forEach(function (b) {
           b.addEventListener("click", function () { goTab(b.getAttribute("data-goto")); });
         });
+        var rd = el("dash-review-drills"); if (rd) rd.addEventListener("click", function () { startDrillReview(); goTab("drills"); });
+        var rq = el("dash-review-quiz"); if (rq) rq.addEventListener("click", function () { startQuizReview(); goTab("quiz"); });
+        var ex = el("dash-exam"); if (ex) ex.addEventListener("click", function () { startQuiz("exam"); goTab("quiz"); });
         el("btn-export").addEventListener("click", exportProgress);
         el("btn-import").addEventListener("click", function () { el("file-import").click(); });
         el("file-import").addEventListener("change", importProgress);
@@ -636,6 +689,9 @@
             var b = blankState();
             b.exercises = s.exercises || {}; b.drills = s.drills || {};
             b.quizAttempts = Array.isArray(s.quizAttempts) ? s.quizAttempts : [];
+            b.quizWrong = s.quizWrong || {};
+            b.batch = s.batch || null;
+            b.exView = s.exView === "all" ? "all" : "batch";
             if (s.settings) { for (var k in b.settings) if (s.settings[k] != null) b.settings[k] = s.settings[k]; }
             state = b; save(); renderAll();
             el("data-msg").textContent = "Đã nhập tiến độ từ file.";
@@ -660,6 +716,7 @@
 
       /* ---------- Exercises ---------- */
       var exSearch = "";
+      var exStatusFilter = "all";
       var openSet = {}; // idx -> true when expanded (session only)
       function statusLabel(s) { return s === "done" ? "Đã xong" : s === "doing" ? "Đang làm" : "Chưa làm"; }
       function computeBatch() {
@@ -748,7 +805,10 @@
             '<div class="btnrow mt"><button class="btn navy" id="ex-next-batch" ' + (ids.length && doneInBatch === ids.length ? "" : "disabled") + '>Sang lượt tiếp theo</button>' +
             '<span class="small muted">Nút này mở khi cả lượt đã xong.</span></div>';
         } else {
-          h += '<div class="mt"><input class="search" id="ex-search" type="search" placeholder="Tìm bài theo tên, mục tiêu, lệnh…" value="' + esc(exSearch) + '" /></div>';
+          h += '<div class="mt btnrow"><input class="search" id="ex-search" type="search" style="flex:1;min-width:200px" placeholder="Tìm bài theo tên, mục tiêu, lệnh…" value="' + esc(exSearch) + '" aria-label="Tìm bài tập" />' +
+            '<select class="count" id="ex-status-filter" aria-label="Lọc theo trạng thái">' +
+            [["all","Mọi trạng thái"],["todo","Chưa làm"],["doing","Đang làm"],["done","Đã xong"]].map(function (o) { return '<option value="' + o[0] + '"' + (exStatusFilter === o[0] ? " selected" : "") + '>' + o[1] + '</option>'; }).join("") +
+            '</select></div>';
         }
         h += '</div>';
 
@@ -764,6 +824,7 @@
             var cards = "";
             g.items.forEach(function (it, ii) {
               var i = start + ii;
+              if (exStatusFilter !== "all" && exState(i).status !== exStatusFilter) return;
               if (q) {
                 var hay = (it.title + " " + it.goal + " " + it.steps.join(" ")).toLowerCase();
                 if (hay.indexOf(q) === -1) return;
@@ -791,6 +852,8 @@
           renderExercises();
           var n = el("ex-search"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {}
         });
+        var sf = el("ex-status-filter");
+        if (sf) sf.addEventListener("change", function (ev) { exStatusFilter = ev.target.value; renderExercises(); });
         wireExerciseCards();
       }
       function wireExerciseCards() {
@@ -844,7 +907,8 @@
           '<select class="count" id="drill-count" aria-label="Số câu luyện lệnh mỗi lượt">' +
           [5, 10, 15, 20].map(function (n) { return '<option value="' + n + '"' + (cnt === n ? " selected" : "") + '>' + n + ' câu</option>'; }).join("") +
           '<option value="' + DRILLS.length + '"' + (cnt >= DRILLS.length ? " selected" : "") + '>Tất cả ' + DRILLS.length + '</option></select>' +
-          '<button class="btn primary" id="drill-start">' + (drillSession ? "Lượt mới (xáo trộn lại)" : "Bắt đầu lượt") + '</button></div>' +
+          '<button class="btn primary" id="drill-start">' + (drillSession ? "Lượt mới (xáo trộn lại)" : "Bắt đầu lượt") + '</button>' +
+          '<button class="btn navy" id="drill-review" ' + (missedDrills().length ? "" : "disabled") + '>Ôn câu chưa đúng (' + missedDrills().length + ')</button></div>' +
           '<p class="lead" style="margin-bottom:0">Mỗi lượt rút ngẫu nhiên không trùng từ ngân hàng. Chấm không phân biệt hoa/thường và khoảng trắng thừa.</p></div>';
         h += '<div id="drill-area">';
         if (drillSession) h += drillSessionHtml();
@@ -862,7 +926,16 @@
           renderDrills();
           var inp = el("drill-input"); if (inp) inp.focus();
         });
+        var rv = el("drill-review");
+        if (rv) rv.addEventListener("click", startDrillReview);
         wireDrillSession();
+      }
+      function startDrillReview() {
+        var ids = missedDrills();
+        if (!ids.length) return;
+        drillSession = { order: shuffle(ids).slice(0, 20), pos: 0, score: 0, answered: false, wasCorrect: false, showHint: false, review: true };
+        renderDrills();
+        var inp = el("drill-input"); if (inp) inp.focus();
       }
       function drillSessionHtml() {
         var s = drillSession;
@@ -943,8 +1016,10 @@
           '<select class="count" id="quiz-count" aria-label="Số câu trắc nghiệm mỗi lượt">' +
           [5, 10, 15, 20].map(function (n) { return '<option value="' + n + '"' + (cnt === n ? " selected" : "") + '>' + n + ' câu</option>'; }).join("") +
           '<option value="' + QUIZ.length + '"' + (cnt >= QUIZ.length ? " selected" : "") + '>Tất cả ' + QUIZ.length + '</option></select>' +
-          '<button class="btn primary" id="quiz-start">' + (quizSession ? "Lượt mới (xáo trộn lại)" : "Bắt đầu lượt") + '</button></div>' +
-          '<p class="lead" style="margin-bottom:0">Mỗi lượt rút ngẫu nhiên không trùng; thứ tự đáp án của từng câu cũng được xáo trộn. Chọn đáp án là biết đúng/sai ngay.</p></div>';
+          '<button class="btn primary" id="quiz-start">' + (quizSession ? "Lượt mới (xáo trộn lại)" : "Bắt đầu lượt") + '</button>' +
+          '<button class="btn navy" id="quiz-review" ' + (missedQuiz().length ? "" : "disabled") + '>Ôn câu hay sai (' + missedQuiz().length + ')</button>' +
+          '<button class="btn" id="quiz-exam">Thi thử 20 câu · 15 phút</button></div>' +
+          '<p class="lead" style="margin-bottom:0">Luyện tập: chọn đáp án là biết đúng/sai ngay, phím 1–4 chọn nhanh. Thi thử: 20 câu trong 15 phút, không hiện đáp án tới khi nộp, hết giờ tự nộp.</p></div>';
         h += '<div id="quiz-area">';
         if (quizSession) h += quizSessionHtml();
         else if (state.quizAttempts.length) {
@@ -958,78 +1033,139 @@
         el("quiz-count").addEventListener("change", function (ev) {
           state.settings.quizCount = parseInt(ev.target.value, 10); save();
         });
-        el("quiz-start").addEventListener("click", startQuiz);
+        el("quiz-start").addEventListener("click", function () { startQuiz("practice"); });
+        var qrv = el("quiz-review"); if (qrv) qrv.addEventListener("click", startQuizReview);
+        var qex = el("quiz-exam"); if (qex) qex.addEventListener("click", function () { startQuiz("exam"); });
         wireQuizSession();
       }
-      function startQuiz() {
-        var idxs = sampleIndices(QUIZ.length, state.settings.quizCount);
+      function startQuiz(mode, idxs) {
+        stopQuizTimer();
+        var count = mode === "exam" ? 20 : state.settings.quizCount;
+        if (!idxs) idxs = sampleIndices(QUIZ.length, count);
         quizSession = {
+          mode: mode || "practice",
           order: idxs.map(function (qi) {
             var q = QUIZ[qi];
-            var correctText = q.options[q.answer];
             var opts = shuffle(q.options.map(function (t, oi) { return { t: t, oi: oi }; }));
-            return { qi: qi, options: opts, correctText: correctText };
+            return { qi: qi, options: opts, correctText: q.options[q.answer] };
           }),
-          pos: 0, score: 0, picked: -1, finished: false
+          pos: 0, score: 0, picked: -1, finished: false,
+          deadline: mode === "exam" ? Date.now() + 15 * 60 * 1000 : 0, timer: null
         };
         renderQuiz();
+        if (mode === "exam") {
+          quizSession.timer = setInterval(tickQuizTimer, 500);
+          tickQuizTimer();
+        }
+      }
+      function startQuizReview() {
+        var ids = missedQuiz();
+        if (!ids.length) return;
+        startQuiz("review", shuffle(ids).slice(0, 20));
+      }
+      function stopQuizTimer() {
+        if (quizSession && quizSession.timer) { clearInterval(quizSession.timer); quizSession.timer = null; }
+      }
+      function tickQuizTimer() {
+        if (!quizSession || quizSession.finished) { stopQuizTimer(); return; }
+        var left = Math.max(0, quizSession.deadline - Date.now());
+        var t = el("quiz-timer");
+        if (t) {
+          var sec = Math.ceil(left / 1000);
+          t.textContent = Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
+          t.classList.toggle("low", sec <= 60);
+        }
+        if (left <= 0) finishQuiz();
+      }
+      function recordQuizAnswer(qi, ok) {
+        if (!state.quizWrong[qi]) state.quizWrong[qi] = { wrong: 0, correct: 0 };
+        if (ok) state.quizWrong[qi].correct++; else state.quizWrong[qi].wrong++;
+      }
+      function finishQuiz() {
+        if (!quizSession || quizSession.finished) return;
+        stopQuizTimer();
+        quizSession.finished = true;
+        state.quizAttempts.push({ score: quizSession.score, total: quizSession.order.length, date: new Date().toISOString(), mode: quizSession.mode });
+        save(); renderChips(); renderQuiz();
       }
       function quizSessionHtml() {
         var s = quizSession;
         if (s.finished) {
-          return '<div class="card"><h3 class="sec" style="margin-top:0">Kết quả lượt</h3>' +
-            '<p style="font-size:19px">Đúng <b>' + s.score + '/' + s.order.length + '</b> câu (' + pct(s.score, s.order.length) + '%). Lượt này đã được lưu vào lịch sử.</p>' +
+          return '<div class="card"><h3 class="sec" style="margin-top:0">Kết quả ' + (s.mode === "exam" ? "thi thử" : "lượt") + '</h3>' +
+            '<p style="font-size:19px">Đúng <b>' + s.score + '/' + s.order.length + '</b> câu (' + pct(s.score, s.order.length) + '%). Kết quả đã lưu vào lịch sử; câu sai đã vào danh sách ôn.</p>' +
             '<div class="bar ok"><i style="width:' + pct(s.score, s.order.length) + '%"></i></div>' +
             '<div class="btnrow mt"><button class="btn primary" id="quiz-again">Làm lượt mới</button>' +
+            '<button class="btn navy" id="quiz-review2" ' + (missedQuiz().length ? "" : "disabled") + '>Ôn câu hay sai (' + missedQuiz().length + ')</button>' +
             '<button class="btn" id="quiz-to-dash">Xem Dashboard</button></div></div>';
         }
         var cur = s.order[s.pos];
         var q = QUIZ[cur.qi];
-        var h = '<div class="scorebar"><span>Câu ' + (s.pos + 1) + '/' + s.order.length + '</span><span>Điểm lượt: ' + s.score + '</span></div>';
-        h += '<div class="card"><p style="font-size:17px;margin:0"><b>' + esc(q.q) + '</b></p><div class="optlist">';
+        var exam = s.mode === "exam";
+        var h = '<div class="scorebar"><span>Câu ' + (s.pos + 1) + '/' + s.order.length + '</span>' +
+          (exam ? '<span>Còn <span class="timer" id="quiz-timer" role="timer" aria-label="Thời gian còn lại">15:00</span></span>' : '<span>Điểm lượt: ' + s.score + '</span>') +
+          (s.mode === "review" ? '<span class="muted small">Đang ôn câu hay sai</span>' : "") + '</div>';
+        h += '<div class="card"><p style="font-size:17px;margin:0"><b>' + esc(q.q) + '</b></p><div class="optlist" role="group" aria-label="Đáp án, phím 1 tới 4">';
         cur.options.forEach(function (o, oi) {
           var cls = "";
-          if (s.picked >= 0) {
+          if (!exam && s.picked >= 0) {
             if (o.t === cur.correctText) cls = "right";
             else if (oi === s.picked) cls = "wrong";
-          }
-          h += '<button class="optbtn ' + cls + '" data-opt="' + oi + '" ' + (s.picked >= 0 ? "disabled" : "") + '>' + esc(o.t) + '</button>';
+          } else if (exam && oi === s.picked) cls = "right";
+          h += '<button class="optbtn ' + cls + '" data-opt="' + oi + '" ' + (!exam && s.picked >= 0 ? "disabled" : "") + '><b>' + (oi + 1) + '.</b> ' + esc(o.t) + '</button>';
         });
-        h += '</div><div class="explain' + (s.picked >= 0 ? " show" : "") + '">' +
-          (s.picked >= 0 ? '<b>' + (cur.options[s.picked].t === cur.correctText ? "Đúng. " : "Chưa đúng. ") + '</b>' + esc(q.explain) : "") + '</div>';
-        if (s.picked >= 0) {
-          h += '<div class="btnrow mt"><button class="btn primary" id="quiz-next">' + (s.pos + 1 >= s.order.length ? "Xem kết quả" : "Câu tiếp theo") + '</button></div>';
+        h += '</div>';
+        if (!exam) {
+          h += '<div class="explain' + (s.picked >= 0 ? " show" : "") + '" aria-live="polite">' +
+            (s.picked >= 0 ? '<b>' + (cur.options[s.picked].t === cur.correctText ? "Đúng. " : "Chưa đúng. ") + '</b>' + esc(q.explain) : "") + '</div>';
+        }
+        if (exam || s.picked >= 0) {
+          h += '<div class="btnrow mt"><button class="btn primary" id="quiz-next" ' + (exam && s.picked < 0 ? "disabled" : "") + '>' + (s.pos + 1 >= s.order.length ? (exam ? "Nộp bài" : "Xem kết quả") : "Câu tiếp theo") + '</button></div>';
         }
         h += '</div>';
         return h;
       }
+      function pickQuizOption(oi) {
+        if (!quizSession || quizSession.finished) return;
+        var s = quizSession;
+        if (s.mode !== "exam" && s.picked >= 0) return;
+        if (oi < 0 || oi >= s.order[s.pos].options.length) return;
+        s.picked = oi;
+        if (s.mode !== "exam") {
+          var cur = s.order[s.pos];
+          var ok = cur.options[oi].t === cur.correctText;
+          if (ok) s.score++;
+          recordQuizAnswer(cur.qi, ok);
+          save();
+        }
+        renderQuiz();
+        if (s.mode === "exam") tickQuizTimer();
+      }
       function wireQuizSession() {
         var again = el("quiz-again");
-        if (again) again.addEventListener("click", startQuiz);
+        if (again) again.addEventListener("click", function () { startQuiz("practice"); });
+        var rv2 = el("quiz-review2");
+        if (rv2) rv2.addEventListener("click", startQuizReview);
         var dash = el("quiz-to-dash");
         if (dash) dash.addEventListener("click", function () { renderDashboard(); goTab("dashboard"); });
         document.querySelectorAll("[data-opt]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            if (!quizSession || quizSession.picked >= 0) return;
-            var oi = parseInt(b.getAttribute("data-opt"), 10);
-            quizSession.picked = oi;
-            var cur = quizSession.order[quizSession.pos];
-            if (cur.options[oi].t === cur.correctText) quizSession.score++;
-            renderQuiz();
-          });
+          b.addEventListener("click", function () { pickQuizOption(parseInt(b.getAttribute("data-opt"), 10)); });
         });
         var nxt = el("quiz-next");
         if (nxt) nxt.addEventListener("click", function () {
-          quizSession.pos++; quizSession.picked = -1;
-          if (quizSession.pos >= quizSession.order.length) {
-            quizSession.finished = true;
-            state.quizAttempts.push({ score: quizSession.score, total: quizSession.order.length, date: new Date().toISOString() });
-            save(); renderChips();
+          var s = quizSession;
+          if (s.mode === "exam") {
+            var cur = s.order[s.pos];
+            var ok = s.picked >= 0 && cur.options[s.picked].t === cur.correctText;
+            if (ok) s.score++;
+            recordQuizAnswer(cur.qi, ok);
+            save();
           }
+          s.pos++; s.picked = -1;
+          if (s.pos >= s.order.length) { finishQuiz(); return; }
           renderQuiz();
+          if (s.mode === "exam") tickQuizTimer();
         });
       }
-
 
       /* ---------- Lộ trình thật (tab roadmap) ----------
          Độc lập hoàn toàn với ngân hàng practice-data.json: dữ liệu nhiệm vụ khai báo
@@ -1471,63 +1607,6 @@
         if (rn) rn.addEventListener("click", function () { rmResetArmed = false; renderRoadmap(); });
       }
 
-      /* ---------- Deploy guide ---------- */
-      var WORKFLOW_YML = [
-        "name: Deploy static site to GitHub Pages",
-        "",
-        "on:",
-        "  push:",
-        '    branches: ["main"]',
-        "  workflow_dispatch:",
-        "",
-        "permissions:",
-        "  contents: read",
-        "  pages: write",
-        "  id-token: write",
-        "",
-        "concurrency:",
-        '  group: "pages"',
-        "  cancel-in-progress: false",
-        "",
-        "jobs:",
-        "  deploy:",
-        "    environment:",
-        "      name: github-pages",
-        "      url: ${{ steps.deployment.outputs.page_url }}",
-        "    runs-on: ubuntu-latest",
-        "    steps:",
-        "      - name: Checkout",
-        "        uses: actions/checkout@v4",
-        "      - name: Setup Pages",
-        "        uses: actions/configure-pages@v5",
-        "      - name: Upload artifact",
-        "        uses: actions/upload-pages-artifact@v3",
-        "        with:",
-        '          path: "."',
-        "      - name: Deploy to GitHub Pages",
-        "        id: deployment",
-        "        uses: actions/deploy-pages@v4",
-        ""
-      ].join("\n");
-      var PUSH_CMDS = [
-        "git init",
-        "git add .",
-        'git commit -m "feat: ban tinh web thuc hanh Git & GitHub"',
-        "git branch -M main",
-        "git remote add origin https://github.com/MinhTriTM/git-github.git",
-        "git push -u origin main"
-      ].join("\n");
-      var REPO_TREE = [
-        "git-github/",
-        "├── index.html                  ← trang thực hành (giao diện + logic)",
-        "├── assets/",
-        "│   └── practice-data.json      ← ngân hàng 1000 câu hỏi (file JSON)",
-        "├── CNAME                       ← một dòng: git-github.minhtritm.id.vn",
-        "├── README.md                   ← mô tả ngắn (không bắt buộc)",
-        "└── .github/",
-        "    └── workflows/",
-        "        └── static.yml          ← workflow CI/CD ở mục 3"
-      ].join("\n");
       function copyBlock(id, text, btn) {
         function done() { var o = btn.textContent; btn.textContent = "Đã chép ✓"; setTimeout(function () { btn.textContent = o; }, 1600); }
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1541,51 +1620,25 @@
           ta.remove(); done();
         }
       }
-      function renderDeploy() {
-        var h = '<h2 class="sec">Triển khai lên GitHub Pages — git-github.minhtritm.id.vn</h2>' +
-          '<p class="lead">Trang bạn đang mở là bản tĩnh gồm 2 phần: <b>index.html</b> (giao diện + logic) và <b>assets/practice-data.json</b> (toàn bộ 1000 câu hỏi dạng JSON — sửa ngân hàng chỉ cần sửa file này). Không cần build, không cần máy chủ. Đẩy cả hai lên repo GitHub tên <b>git-github</b>, bật Pages bằng GitHub Actions, gắn tên miền phụ bằng file CNAME và một bản ghi DNS là xong. Mỗi lần push lên nhánh main, Actions tự triển khai lại.</p>';
-
-        h += '<div class="card"><h3 class="sec" style="margin-top:0">1 · Cấu trúc repo</h3>' +
-          '<div class="copyrow"><div class="cmdblock">' + esc(REPO_TREE) + '</div><button class="btn small" data-copy="tree">Chép</button></div>' +
-          '<p class="small muted">Repo đặt ở tài khoản MinhTriTM, tên repo: <b>git-github</b>, để chế độ Public (Pages trên gói miễn phí cần repo public).</p></div>';
-
-        h += '<div class="card"><h3 class="sec" style="margin-top:0">2 · File CNAME</h3>' +
-          '<p>Tạo file tên <b>CNAME</b> (không có phần mở rộng) ở thư mục gốc của repo, nội dung đúng một dòng:</p>' +
-          '<div class="copyrow"><div class="cmdblock">git-github.minhtritm.id.vn</div><button class="btn small" data-copy="cname">Chép</button></div>' +
-          '<p class="small muted">Đây là cách GitHub Pages biết repo này phục vụ tên miền phụ đó. Tên miền phụ riêng của repo dự án không xung đột với tên miền davucinst.me đang gắn ở repo MinhTriTM.github.io.</p></div>';
-
-        h += '<div class="card"><h3 class="sec" style="margin-top:0">3 · CI/CD bằng GitHub Actions</h3>' +
-          '<p>Tạo file <b>.github/workflows/static.yml</b> với nội dung dưới đây, rồi vào <b>Settings → Pages → Build and deployment → Source: GitHub Actions</b>. Từ đó mỗi push lên main sẽ tự deploy; cũng có thể chạy tay ở tab Actions (workflow_dispatch).</p>' +
-          '<div class="copyrow"><div class="cmdblock">' + esc(WORKFLOW_YML) + '</div><button class="btn small" data-copy="yml">Chép</button></div></div>';
-
-        h += '<div class="card"><h3 class="sec" style="margin-top:0">4 · Đẩy code lên repo</h3>' +
-          '<div class="copyrow"><div class="cmdblock">' + esc(PUSH_CMDS) + '</div><button class="btn small" data-copy="push">Chép</button></div></div>';
-
-        h += '<div class="card"><h3 class="sec" style="margin-top:0">5 · Bản ghi DNS</h3>' +
-          '<p>Thêm một bản ghi tại nơi quản lý DNS của minhtritm.id.vn:</p>' +
-          '<table class="dns"><tr><th>Loại</th><th>Tên (Host)</th><th>Trỏ tới (Target)</th><th>Ghi chú</th></tr>' +
-          '<tr><td><b>CNAME</b></td><td><code>git-github</code></td><td><code>MinhTriTM.github.io</code></td><td>Nếu DNS ở Cloudflare: để <b>DNS only</b> (tắt đám mây cam) cho tới khi GitHub cấp xong chứng chỉ HTTPS.</td></tr></table>' +
-          '<div class="notebox"><b>Lưu ý:</b> tên miền gốc minhtritm.id.vn đang chạy qua Cloudflare Tunnel về server nhà — bản ghi này là một tên miền phụ độc lập, không đụng tới tunnel hay trang /hackathon. Sau khi DNS có hiệu lực, GitHub tự cấp chứng chỉ; vào Settings → Pages và bật <b>Enforce HTTPS</b>.</div></div>';
-
-        h += '<div class="card"><h3 class="sec" style="margin-top:0">6 · Trình tự kiểm tra</h3><ul class="checklist">' +
-          '<li>Tạo repo public <b>MinhTriTM/git-github</b>.</li>' +
-          '<li>Đẩy đủ index.html, assets/practice-data.json, CNAME và .github/workflows/static.yml lên nhánh main.</li>' +
-          '<li>Settings → Pages: Source chọn <b>GitHub Actions</b>; chờ workflow chạy xanh ở tab Actions.</li>' +
-          '<li>Thêm bản ghi CNAME <b>git-github → MinhTriTM.github.io</b> ở DNS.</li>' +
-          '<li>Chờ DNS lan truyền và chứng chỉ HTTPS được cấp (thường vài phút tới vài giờ), bật Enforce HTTPS.</li>' +
-          '<li>Mở <b>https://git-github.minhtritm.id.vn</b> và làm thử một lượt luyện lệnh để chắc chắn trang chạy.</li>' +
-          '</ul>' +
-          '<div class="okbox"><b>Về tiến độ học:</b> trang này lưu tiến độ bằng localStorage theo từng tên miền. Tiến độ đã làm trên bản Muse không tự sang tên miền mới — dùng nút <b>Xuất tiến độ</b> ở Dashboard bên này rồi <b>Nhập tiến độ</b> ở Dashboard bên kia.</div></div>';
-
-        el("tab-deploy").innerHTML = h;
-        document.querySelectorAll("[data-copy]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            var k = b.getAttribute("data-copy");
-            var text = k === "tree" ? REPO_TREE : k === "cname" ? "git-github.minhtritm.id.vn" : k === "yml" ? WORKFLOW_YML : PUSH_CMDS;
-            copyBlock(k, text, b);
-          });
-        });
-      }
+      /* ---------- Phím tắt ---------- */
+      document.addEventListener("keydown", function (ev) {
+        var tag = (ev.target && ev.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+          var btns = Array.prototype.slice.call(tabBtns);
+          var idx = btns.indexOf(document.activeElement);
+          if (idx >= 0) {
+            var n = (idx + (ev.key === "ArrowRight" ? 1 : -1) + btns.length) % btns.length;
+            btns[n].focus(); goTab(btns[n].getAttribute("data-tab"));
+            ev.preventDefault();
+          }
+          return;
+        }
+        var quizTab = el("tab-quiz");
+        if (quizTab && quizTab.classList.contains("active") && ["1", "2", "3", "4"].indexOf(ev.key) >= 0) {
+          pickQuizOption(parseInt(ev.key, 10) - 1);
+        }
+      });
 
       /* ---------- Init ---------- */
       function renderAll() {
@@ -1595,7 +1648,6 @@
         renderExercises();
         renderDrills();
         renderQuiz();
-        renderDeploy();
       }
       renderRoadmap(); // lộ trình render độc lập, kể cả khi ngân hàng JSON lỗi tải
       loadBank();
