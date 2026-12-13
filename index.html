@@ -283,6 +283,61 @@
       .mt { margin-top: 14px; }
       .hidden { display: none !important; }
       @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+
+      /* ---------- Roadmap (Lộ trình thật) ---------- */
+      .rm-progress-num { font-size: 30px; font-weight: 700; line-height: 1.1; color: var(--navy); }
+      @media (prefers-color-scheme: dark) { .rm-progress-num { color: var(--ink); } }
+      .rm-mission { padding: 0; overflow: hidden; }
+      .rm-mission summary {
+        cursor: pointer; padding: 14px 16px; display: flex; gap: 10px; align-items: center;
+        flex-wrap: wrap; font-weight: 700; list-style: none;
+      }
+      .rm-mission summary::-webkit-details-marker { display: none; }
+      .rm-mission summary .rm-num {
+        flex: none; width: 30px; height: 30px; border-radius: 999px;
+        background: var(--navy); color: #fff; display: inline-flex; align-items: center;
+        justify-content: center; font-size: 14px;
+      }
+      .rm-mission.done summary .rm-num { background: var(--ok); }
+      .rm-mission summary .rm-ttl { flex: 1; min-width: 180px; }
+      .rm-mission .rm-body { padding: 0 16px 16px; border-top: 1px solid var(--line); }
+      .rm-check { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
+      .rm-check input { width: 22px; height: 22px; flex: none; margin: 1px 0 0; accent-color: var(--ok); }
+      .rm-check input:checked + span { color: var(--muted); }
+      .rm-pitfall { background: var(--warn-soft); border-radius: 10px; padding: 10px 14px; margin-top: 12px; overflow-wrap: anywhere; }
+      .rm-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .rm-links a {
+        border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+        border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600;
+        text-decoration: none; display: inline-flex; align-items: center; min-height: 36px;
+      }
+      .rm-graph {
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
+        padding: 12px 14px; margin: 10px 0; white-space: pre-wrap; overflow-wrap: anywhere;
+        font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: 13.5px; line-height: 1.6;
+      }
+      .rm-term-log {
+        font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: 13.5px;
+        white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; margin: 0 0 12px;
+        max-height: 320px; overflow-y: auto;
+      }
+      .rm-term-log .rm-cmdline { color: #7ee2a0; }
+      .rm-diff {
+        border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; margin: 10px 0;
+        font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: 13.5px; line-height: 1.6;
+      }
+      .rm-diff .rm-file { background: var(--surface-2); padding: 8px 14px; font-weight: 700; white-space: nowrap; }
+      .rm-diff pre { margin: 0; padding: 10px 14px; white-space: pre; }
+      .rm-diff .rm-add { color: var(--ok); }
+      .rm-diff .rm-del { color: var(--bad); }
+      .rm-review { background: var(--surface-2); border-radius: 10px; padding: 12px 14px; margin: 10px 0; overflow-wrap: anywhere; }
+      .rm-choice { text-align: left; width: 100%; }
+      .rm-choice[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+      .rm-feedback { display: none; border-radius: 10px; padding: 10px 14px; margin-top: 12px; overflow-wrap: anywhere; }
+      .rm-feedback.show { display: block; }
+      .rm-feedback.good { background: var(--ok-soft); }
+      .rm-feedback.wrong { background: var(--bad-soft); }
+      .rm-feedback.warn { background: var(--warn-soft); }
     </style>
   </head>
   <body>
@@ -295,6 +350,7 @@
 
       <nav class="tabs" role="tablist" aria-label="Phần chính">
         <button role="tab" data-tab="dashboard" aria-selected="true">Dashboard</button>
+        <button role="tab" data-tab="roadmap" aria-selected="false">Lộ trình thật</button>
         <button role="tab" data-tab="exercises" aria-selected="false">Bài tập</button>
         <button role="tab" data-tab="drills" aria-selected="false">Luyện lệnh</button>
         <button role="tab" data-tab="quiz" aria-selected="false">Trắc nghiệm</button>
@@ -302,6 +358,7 @@
       </nav>
 
       <section class="tab active" id="tab-dashboard" role="tabpanel"><div class="card"><p class="empty" id="bank-loading">Đang tải ngân hàng câu hỏi từ assets/practice-data.json…</p></div></section>
+      <section class="tab" id="tab-roadmap" role="tabpanel"></section>
       <section class="tab" id="tab-exercises" role="tabpanel"><div class="card"><p class="empty">Đang tải ngân hàng câu hỏi…</p></div></section>
       <section class="tab" id="tab-drills" role="tabpanel"><div class="card"><p class="empty">Đang tải ngân hàng câu hỏi…</p></div></section>
       <section class="tab" id="tab-quiz" role="tabpanel"><div class="card"><p class="empty">Đang tải ngân hàng câu hỏi…</p></div></section>
@@ -428,7 +485,7 @@
       var tabBtns = document.querySelectorAll("nav.tabs button");
       function goTab(name, openExerciseIdx) {
         tabBtns.forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === name ? "true" : "false"); });
-        ["dashboard", "exercises", "drills", "quiz", "deploy"].forEach(function (t) {
+        ["dashboard", "roadmap", "exercises", "drills", "quiz", "deploy"].forEach(function (t) {
           el("tab-" + t).classList.toggle("active", t === name);
         });
         if (name === "exercises" && openExerciseIdx != null) {
@@ -973,6 +1030,447 @@
         });
       }
 
+
+      /* ---------- Lộ trình thật (tab roadmap) ----------
+         Độc lập hoàn toàn với ngân hàng practice-data.json: dữ liệu nhiệm vụ khai báo
+         ngay trong script, tiến độ lưu ở khóa localStorage riêng
+         "git-github-roadmap-v1" — không đụng state cũ, xuất/nhập cũ không vỡ. */
+      var RM_LS_KEY = "git-github-roadmap-v1";
+      var RM_MISSIONS = [
+        { title: "Khởi tạo repo và danh tính — init, config, .gitignore",
+          goal: "Hiểu repo là thư mục có .git; cấu hình tên/email một lần cho mọi commit; biết loại trừ file không nên theo dõi bằng .gitignore.",
+          cmds: ['git config --global user.name "Tên Của Bạn"', 'git config --global user.email "email@example.com"', "git config --global init.defaultBranch main", "mkdir git-practice && cd git-practice", "git init", 'echo "# Git Practice" > README.md', 'printf ".env\\nnode_modules/\\n*.log\\n" > .gitignore', "git status"],
+          checks: ["git status báo \"No commits yet\" và liệt kê README.md, .gitignore ở mục Untracked.", "Tạo thử file .env thì git status không liệt kê nó (đã bị .gitignore loại trừ).", "git config --list | grep user hiện đúng tên và email của mình."],
+          pitfall: "git init ngay trong thư mục nhà hoặc thư mục chứa nhiều dự án (repo lồng nhau); quên cấu hình email nên GitHub không ghi nhận đóng góp; commit cả .env/mật khẩu — đã push lên thì coi như lộ, phải đổi mật khẩu/khóa ngay, xóa ở commit sau không cứu được lịch sử.",
+          links: [["Tài liệu: cài đặt và cấu hình Git", "https://docs.github.com/en/get-started/quickstart/set-up-git"], ["Quản lý SSH key trên GitHub", "https://github.com/settings/keys"]] },
+        { title: "Ba vùng làm việc và commit đầu tiên — status, add, commit",
+          goal: "Phân biệt working tree → staging area → repository; commit là ảnh chụp (snapshot) của đúng những gì đã stage.",
+          cmds: ["git add README.md .gitignore", "git status", 'git commit -m "Khởi tạo repo và README"', "git status"],
+          checks: ["Trước commit, git status cho thấy đúng 2 file ở staging (\"Changes to be committed\"), không thừa.", "Sau commit, git status báo \"nothing to commit, working tree clean\".", "Giải thích được bằng lời: add chưa phải lưu vào lịch sử; commit mới tạo mốc."],
+          pitfall: "Tưởng git add . là \"lưu bài\" rồi tắt máy; git add . gom cả file rác/file bí mật (luôn git status trước và sau khi add); message kiểu \"update\", \"fix\" vô dụng khi tra cứu sau này.",
+          links: [["Bài Hello World của GitHub", "https://docs.github.com/en/get-started/quickstart/hello-world"]] },
+        { title: "Đọc lịch sử và xem thay đổi — log, diff, show",
+          goal: "Tự trả lời \"chuyện gì đã xảy ra trong repo này?\" mà không cần hỏi ai; tập commit nhỏ, message rõ.",
+          cmds: ['echo "Mục tiêu: thành thạo Git trong 2 tuần" >> README.md', "git diff", "git add README.md", "git diff --staged", 'git commit -m "Thêm mục tiêu học tập vào README"', "git log --oneline --graph --decorate", "git show HEAD"],
+          checks: ["Phân biệt được git diff (chưa stage) và git diff --staged (sắp commit) khác nhau ở thời điểm nào.", "git log --oneline hiện ít nhất 2 commit, message đọc hiểu được.", "Chỉ ra được commit nào thêm dòng \"Mục tiêu...\" bằng git show."],
+          pitfall: "Commit một cục khổng lồ nhiều việc không liên quan (khó review, khó quay lui); không đọc diff trước khi commit nên lọt file sửa dở; log dài thì dùng --oneline và phím q để thoát trình xem trang.",
+          links: [["Luyện đồ thị commit trực quan", "https://learngitbranching.js.org/"]] },
+        { title: "Sửa sai an toàn — restore, reset --soft, revert",
+          goal: "Biết 3 mức \"hủy\": bỏ sửa chưa commit, gỡ commit gần nhất mà giữ lại thay đổi, và đảo ngược commit đã chia sẻ. Đây là bước chữa nỗi sợ \"sợ làm hỏng\".",
+          cmds: ["git restore notes.md", "git reset --soft HEAD~1", "git revert HEAD", "git status", "git log --oneline"],
+          checks: ["git restore <file> đưa file về đúng nội dung ở commit gần nhất.", "Sau reset --soft, thay đổi vẫn còn ở staging, chỉ commit biến mất khỏi log.", "Nói được quy tắc vàng: đã push/chia sẻ thì dùng revert, không viết lại lịch sử."],
+          pitfall: "Dùng git reset --hard theo hướng dẫn trên mạng mà không hiểu là mất thay đổi chưa commit; hoảng loạn xóa cả thư mục .git khi gặp lỗi — gần như không bao giờ cần.",
+          links: [["Luyện đồ thị commit trực quan", "https://learngitbranching.js.org/"]] },
+        { title: "Branch: tạo và chuyển nhánh — branch, switch",
+          goal: "Hiểu branch chỉ là con trỏ nhẹ tới một commit; HEAD chỉ branch hiện tại; mỗi branch tiến độc lập.",
+          cmds: ["git switch -c feature/gioi-thieu", 'echo "## Giới thiệu" >> README.md', "git add README.md", 'git commit -m "Thêm mục giới thiệu"', "git switch main", "git branch", "git log --oneline --graph --all"],
+          checks: ["Ở main, README không có mục \"Giới thiệu\"; chuyển sang feature/gioi-thieu thì có.", "git branch đánh dấu * đúng branch hiện tại.", "Giải thích được vì sao chuyển branch làm file trên đĩa thay đổi."],
+          pitfall: "Quên đang ở branch nào rồi commit thẳng vào main (thói quen git status/git branch trước khi commit); đặt tên branch mơ hồ như test, new, abc; sửa file chưa commit rồi chuyển branch, mang theo thay đổi mà không biết.",
+          links: [["Bài Hello World của GitHub", "https://docs.github.com/en/get-started/quickstart/hello-world"], ["Luyện đồ thị commit trực quan", "https://learngitbranching.js.org/"]] },
+        { title: "Merge không conflict — fast-forward và merge commit",
+          goal: "Gộp branch về main; phân biệt fast-forward (main chỉ trượt tới) và merge commit (hai cha).",
+          cmds: ["git switch main", "git merge feature/gioi-thieu", "git log --oneline --graph --decorate", "git branch -d feature/gioi-thieu"],
+          checks: ["Sau merge, main chứa nội dung của branch đã gộp.", "Chỉ ra được trên đồ thị đâu là fast-forward, đâu là merge commit.", "Xóa được branch đã merge bằng -d (Git tự chặn nếu chưa merge — đó là tính năng an toàn)."],
+          pitfall: "Đứng ở branch feature rồi git merge main ngược chiều mong muốn (luôn tự hỏi: mình đang đứng ở đâu, muốn gộp cái gì vào đây?); tưởng merge là sao chép file; xóa branch bằng -D khi chưa merge làm mất việc.",
+          links: [["Luyện đồ thị commit trực quan", "https://learngitbranching.js.org/"]] },
+        { title: "Xử lý merge conflict có chủ đích",
+          goal: "Tự tạo conflict, đọc dấu <<<<<<<, =======, >>>>>>>, sửa thành bản đúng, hoàn tất merge. Conflict là chuyện thường ngày, không phải lỗi hệ thống.",
+          cmds: ["git switch -c feature/doi-tieu-de", "# sửa dòng tiêu đề README thành \"# Git Practice - Bản A\", rồi commit", "git switch main", "# sửa cùng dòng đó thành \"# Git Practice - Bản B\", rồi commit", "git merge feature/doi-tieu-de", "git status", "# mở README.md, sửa thành bản cuối cùng, xóa sạch dấu conflict", "git add README.md", "git commit"],
+          checks: ["git status trong lúc conflict chỉ rõ file \"both modified\".", "File cuối cùng không còn bất kỳ dấu conflict nào (tự tìm <<<<<<< trong file để chắc chắn).", "Biết đường lui: git merge --abort đưa repo về trước khi merge."],
+          pitfall: "Commit luôn cả dấu <<<<<<< vào file; chọn bừa một phía làm mất nội dung của phía kia; sửa xong quên git add nên Git vẫn coi là chưa giải quyết; xóa repo làm lại từ đầu thay vì --abort.",
+          links: [["Luyện đồ thị commit trực quan", "https://learngitbranching.js.org/"]] },
+        { title: "Đưa repo lên GitHub — remote, push -u",
+          goal: "Hiểu local repo và remote repo là hai bản sao; origin là tên gọi tắt của địa chỉ GitHub; push lần đầu thiết lập quan hệ theo dõi (upstream). Trước hết tạo repo trống tên git-practice trên GitHub, không tick tạo README.",
+          cmds: ["git remote add origin https://github.com/<ten-cua-ban>/git-practice.git", "git remote -v", "git push -u origin main"],
+          checks: ["git remote -v hiện đúng URL repo của mình.", "Trang GitHub hiện đủ file và commit như ở máy.", "git status báo \"Your branch is up to date with 'origin/main'\"."],
+          pitfall: "Tạo repo trên GitHub kèm README rồi push bị từ chối vì hai lịch sử không liên quan; nhầm URL của người khác; đăng nhập bằng mật khẩu tài khoản (GitHub đã bỏ — dùng Personal Access Token hoặc SSH key); tưởng push là \"lưu\" duy nhất nên không commit ở máy trước.",
+          links: [["Tạo repo mới trên GitHub", "https://github.com/new"], ["Quản lý SSH key", "https://github.com/settings/keys"], ["Quản lý Personal Access Token", "https://github.com/settings/tokens"]] },
+        { title: "Clone, fetch, pull: đồng bộ hai nơi",
+          goal: "Lấy repo về thư mục khác; phân biệt fetch (chỉ tải về xem) và pull (tải + gộp); xử lý khi remote đi trước.",
+          cmds: ["cd .. && git clone https://github.com/<ten-cua-ban>/git-practice.git git-practice-2", "cd git-practice-2", "# sửa todo.md, commit, rồi: git push", "cd ../git-practice", "git fetch", "git status", "git pull", "git log --oneline --graph --all"],
+          checks: ["Sau fetch, file ở máy chưa đổi nhưng git status biết mình đang behind origin/main.", "Sau pull, nội dung từ bản clone thứ hai xuất hiện.", "Giải thích được vì sao push bị từ chối khi chưa pull (Git bảo vệ không ghi đè việc của người khác)."],
+          pitfall: "git pull khi đang sửa dở chưa commit gây conflict khó hiểu (commit hoặc git stash trước); dùng git push --force để \"đè\" cho xong — cấm trên branch chia sẻ, đây là cách xóa việc của đồng đội; clone vào trong một repo khác.",
+          links: [["Tạo repo mới trên GitHub", "https://github.com/new"]] },
+        { title: "Quy trình branch + Pull Request trên GitHub thật",
+          goal: "Từ đây không commit thẳng vào main nữa: mọi thay đổi đi qua branch và Pull Request (PR) — quy trình làm việc thật ở hầu hết nhóm. Trên GitHub bấm Compare & pull request, viết tiêu đề rõ, mô tả gồm: làm gì, vì sao, đã kiểm tra thế nào.",
+          cmds: ["git switch main && git pull", "git switch -c feature/them-todo", "# sửa todo.md: thêm 3 việc cần làm", "git add todo.md", 'git commit -m "Thêm danh sách việc cần làm"', "git push -u origin feature/them-todo"],
+          checks: ["PR có tiêu đề mô tả đúng thay đổi, không phải \"update\".", "Tab Files changed chỉ chứa đúng file/dòng dự định, không lọt file lạ.", "main trên GitHub chưa thay đổi cho tới khi PR được merge."],
+          pitfall: "Mở PR từ main của mình vào main (không có branch riêng); PR khổng lồ gộp nhiều việc (reviewer không dám duyệt); mô tả trống khiến reviewer phải đoán; quên pull main mới nhất trước khi tạo branch nên PR conflict ngay từ đầu.",
+          links: [["Mở GitHub để vào repo của bạn", "https://github.com/"], ["Bài Hello World của GitHub", "https://docs.github.com/en/get-started/quickstart/hello-world"]] },
+        { title: "Review: nhận xét, đề xuất sửa, sửa theo góp ý",
+          goal: "Hiểu review là hợp tác, không phải chấm điểm; biết comment theo dòng, suggestion, request changes, approve; biết cập nhật PR bằng commit mới. Nhờ một bạn học review PR ở nhiệm vụ 10.",
+          cmds: ["# sửa file theo góp ý review", "git add .", 'git commit -m "Sửa theo góp ý review"', "git push"],
+          checks: ["Có ít nhất 1 comment theo dòng và 1 suggestion được áp dụng hoặc được trả lời lý do không áp dụng.", "Sau khi push commit sửa, PR hiện commit mới và diff đã thay đổi (không cần mở PR mới).", "Mọi cuộc thảo luận (conversation) đều resolved trước khi merge."],
+          pitfall: "Đóng PR cũ mở PR mới mỗi lần sửa (mất toàn bộ lịch sử review); approve mà không đọc diff; tác giả tự merge khi reviewer còn Request changes chưa xử lý.",
+          links: [["Mở GitHub để vào repo của bạn", "https://github.com/"]] },
+        { title: "Merge PR, dọn branch, đồng bộ lại máy",
+          goal: "Khép vòng lặp: merge trên GitHub → Delete branch → pull về máy → branch local cũng dọn. Hiểu 3 kiểu merge của GitHub (merge commit / squash / rebase) ở mức chọn được cho nhóm nhỏ.",
+          cmds: ["# trên PR: Merge pull request, rồi Delete branch", "git switch main", "git pull", "git branch -d feature/them-todo", "git fetch --prune", "git log --oneline --graph --decorate -10"],
+          checks: ["main ở máy và trên GitHub cùng một commit mới nhất.", "Branch feature đã biến mất cả trên GitHub lẫn ở máy.", "Nói được khi nào squash hợp lý (PR nhiều commit vụn) và khi nào giữ merge commit (muốn giữ dấu vết branch)."],
+          pitfall: "Merge xong không pull nên máy vẫn ở main cũ, tạo branch mới từ nền cũ; tiếp tục commit vào branch đã merge rồi mở PR tiếp (nên tạo branch mới từ main mới); xóa branch local bằng -D theo thói quen.",
+          links: [["Mở GitHub để vào repo của bạn", "https://github.com/"]] },
+        { title: "Đóng góp vào repo của người khác: Issue → Fork → PR (bài tốt nghiệp)",
+          goal: "Quy trình open-source/thực tập thật: đọc issue, fork, đồng bộ upstream, gửi PR sang repo gốc, xử lý review của maintainer. Chọn repo luyện tập của bạn học/nhóm có issue \"good first issue\".",
+          cmds: ["git clone https://github.com/<ten-cua-ban>/<repo>.git", "cd <repo>", "git remote add upstream https://github.com/<chu-repo>/<repo>.git", "git switch -c fix/<ten-issue>", "# làm việc, commit, rồi push lên fork của mình:", "git push -u origin fix/<ten-issue>", "# khi repo gốc có commit mới:", "git fetch upstream && git merge upstream/main"],
+          checks: ["git remote -v có cả origin (fork của mình) và upstream (repo gốc).", "PR nhắm đúng repo/branch đích, mô tả nêu rõ sửa gì và liên kết issue (Closes #<số>).", "PR được merge, hoặc nhận review thật và đã xử lý hết góp ý."],
+          pitfall: "Push thẳng lên repo gốc (không có quyền) hoặc mở PR vào fork của chính mình; fork cũ không đồng bộ upstream nên PR conflict nặng; sửa nhiều thứ ngoài phạm vi issue; bỏ PR không phản hồi review nhiều ngày.",
+          links: [["Mở GitHub để tìm repo đóng góp", "https://github.com/"], ["Bài Hello World của GitHub", "https://docs.github.com/en/get-started/quickstart/hello-world"]] }
+      ];
+
+      /* Kịch bản terminal mô phỏng: gõ đúng lệnh từng bước, đồ thị cập nhật theo bước. */
+      var RM_TERM = [
+        { ask: "Bạn đang ở thư mục git-practice trống, đã có sẵn file README.md. Hãy khởi tạo repo Git tại đây.",
+          accept: ["git init"], hint: "Lệnh khởi tạo repo gồm hai từ, bắt đầu bằng git i...",
+          out: "Initialized empty Git repository in ~/git-practice/.git/",
+          graph: "main: (chưa có commit nào)   HEAD -> main" },
+        { ask: "Kiểm tra trạng thái repo: file nào đang chờ, đang ở branch nào?",
+          accept: ["git status"], hint: "Lệnh xem trạng thái là lệnh bạn sẽ gõ nhiều nhất khi học Git.",
+          out: "On branch main\nNo commits yet\nUntracked files:\n  README.md",
+          graph: "main: (chưa có commit nào)   HEAD -> main\nworking tree: README.md (untracked)" },
+        { ask: "Đưa README.md vào staging area để chuẩn bị commit.",
+          accept: ["git add README.md", "git add .", "git add -A", "git add --all"], hint: "git add <tên file> — hoặc git add . để thêm tất cả.",
+          out: "(không có output — im lặng nghĩa là thành công)",
+          graph: "main: (chưa có commit nào)   HEAD -> main\nstaging: README.md" },
+        { ask: "Tạo commit đầu tiên với một message rõ nghĩa (dùng -m).",
+          accept: [], kind: "commit", hint: "Cú pháp khung: git commit -m \"...\"",
+          out: "[main (root-commit) a1b2c3d] Khởi tạo repo và README\n 1 file changed, 1 insertion(+)",
+          graph: "* A  Khởi tạo repo và README   (HEAD -> main)" },
+        { ask: "Tạo branch mới tên feature/gioi-thieu và chuyển sang branch đó ngay.",
+          accept: ["git switch -c feature/gioi-thieu", "git checkout -b feature/gioi-thieu"], hint: "git switch -c <tên-branch> (cách cũ: git checkout -b).",
+          out: "Switched to a new branch 'feature/gioi-thieu'",
+          graph: "* A  Khởi tạo repo và README   (HEAD -> feature/gioi-thieu, main)" },
+        { ask: "Bạn vừa thêm mục \"Giới thiệu\" vào README.md trên branch feature. Đưa file vào staging.",
+          accept: ["git add README.md", "git add .", "git add -A", "git add --all"], hint: "Vẫn là git add như bước 3 — mỗi lần sửa xong đều phải add lại.",
+          out: "(không có output)",
+          graph: "* A  Khởi tạo repo và README   (HEAD -> feature/gioi-thieu, main)\nstaging: README.md (bản đã thêm mục Giới thiệu)" },
+        { ask: "Commit thay đổi trên branch feature với message rõ nghĩa.",
+          accept: [], kind: "commit", hint: "git commit -m \"...\" — ví dụ: Thêm mục giới thiệu.",
+          out: "[feature/gioi-thieu e4f5g6h] Thêm mục giới thiệu\n 1 file changed, 2 insertions(+)",
+          graph: "* B  Thêm mục giới thiệu   (HEAD -> feature/gioi-thieu)\n* A  Khởi tạo repo và README   (main)" },
+        { ask: "Quay về branch main để xem README ở đó (chưa có mục Giới thiệu).",
+          accept: ["git switch main", "git checkout main"], hint: "git switch <tên-branch> để chuyển branch đã có.",
+          out: "Switched to branch 'main'",
+          graph: "* B  Thêm mục giới thiệu   (feature/gioi-thieu)\n* A  Khởi tạo repo và README   (HEAD -> main)" },
+        { ask: "Trên main, bạn sửa dòng tiêu đề README thành \"# Git Practice - Bản B\". Đưa file vào staging.",
+          accept: ["git add README.md", "git add .", "git add -A", "git add --all"], hint: "git add README.md",
+          out: "(không có output)",
+          graph: "* B  Thêm mục giới thiệu   (feature/gioi-thieu)\n* A  Khởi tạo repo và README   (HEAD -> main)\nstaging: README.md (tiêu đề Bản B)" },
+        { ask: "Commit thay đổi tiêu đề trên main. Lưu ý: branch feature cũng đã sửa README — hai branch sắp va nhau.",
+          accept: [], kind: "commit", hint: "git commit -m \"...\" — ví dụ: Đổi tiêu đề thành Bản B.",
+          out: "[main i7j8k9l] Đổi tiêu đề thành Bản B\n 1 file changed, 1 insertion(+), 1 deletion(-)",
+          graph: "* C  Đổi tiêu đề thành Bản B   (HEAD -> main)\n| * B  Thêm mục giới thiệu   (feature/gioi-thieu)\n|/\n* A  Khởi tạo repo và README" },
+        { ask: "Giờ gộp branch feature/gioi-thieu vào main. Hãy chạy lệnh merge — và chuẩn bị tinh thần gặp conflict.",
+          accept: ["git merge feature/gioi-thieu"], hint: "Đang đứng ở main, gộp branch kia vào: git merge <tên-branch>.",
+          out: "Auto-merging README.md\nCONFLICT (content): Merge conflict in README.md\nAutomatic merge failed; fix conflicts and then commit the result.",
+          graph: "* C  Đổi tiêu đề thành Bản B   (HEAD -> main)\n| * B  Thêm mục giới thiệu   (feature/gioi-thieu)\n|/\n* A  Khởi tạo repo và README\ntrạng thái: CONFLICT ở README.md (đang merge dở)" },
+        { ask: "Bạn đã mở README.md, gộp nội dung hai phía và xóa sạch dấu <<<<<<< ======= >>>>>>>. Đánh dấu file đã giải quyết xong bằng cách nào?",
+          accept: ["git add README.md", "git add .", "git add -A", "git add --all"], hint: "Sau khi sửa xong file conflict, git add chính là cách báo \"đã giải quyết\".",
+          out: "(không có output — README.md đã hết conflict)",
+          graph: "* C  Đổi tiêu đề thành Bản B   (HEAD -> main)\n| * B  Thêm mục giới thiệu   (feature/gioi-thieu)\n|/\n* A  Khởi tạo repo và README\nstaging: README.md (đã giải quyết conflict)" },
+        { ask: "Hoàn tất merge bằng một commit (Git đã soạn sẵn message merge, chỉ cần commit).",
+          accept: ["git commit"], kind: "commitOrPlain", hint: "git commit — hoặc git commit -m \"Merge feature/gioi-thieu\".",
+          out: "[main m0n1o2p] Merge branch 'feature/gioi-thieu'",
+          graph: "*   M  Merge branch 'feature/gioi-thieu'   (HEAD -> main)\n|\\\n| * B  Thêm mục giới thiệu   (feature/gioi-thieu)\n* | C  Đổi tiêu đề thành Bản B\n|/\n* A  Khởi tạo repo và README" },
+        { ask: "Bạn đã tạo repo trống git-practice trên GitHub. Nối repo ở máy với GitHub bằng remote tên origin (dùng tên tài khoản của bạn).",
+          accept: [], kind: "remote", hint: "git remote add origin https://github.com/<ten-cua-ban>/git-practice.git",
+          out: "(không có output — kiểm tra lại bằng git remote -v)",
+          graph: "*   M  Merge branch 'feature/gioi-thieu'   (HEAD -> main)\n|\\\n| * B  Thêm mục giới thiệu\n* | C  Đổi tiêu đề thành Bản B\n|/\n* A  Khởi tạo repo và README\norigin -> https://github.com/<ten-cua-ban>/git-practice.git" },
+        { ask: "Đẩy branch main lên GitHub lần đầu và thiết lập quan hệ theo dõi (upstream).",
+          accept: ["git push -u origin main", "git push --set-upstream origin main"], hint: "git push -u origin main — cờ -u chỉ cần ở lần push đầu tiên.",
+          out: "Enumerating objects: 9, done.\nTo https://github.com/<ten-cua-ban>/git-practice.git\n * [new branch]      main -> main\nbranch 'main' set up to track 'origin/main'.",
+          graph: "*   M  Merge branch 'feature/gioi-thieu'   (HEAD -> main, origin/main)\n|\\\n| * B  Thêm mục giới thiệu\n* | C  Đổi tiêu đề thành Bản B\n|/\n* A  Khởi tạo repo và README\norigin/main = main (đã đồng bộ lên GitHub)" }
+      ];
+
+      function rmBlank() {
+        return { checks: {}, termStep: 0, prStatus: "open", conflictChoice: "", conflictDone: false };
+      }
+      function rmLoad() {
+        try {
+          var raw = localStorage.getItem(RM_LS_KEY);
+          if (!raw) return rmBlank();
+          var s = JSON.parse(raw), b = rmBlank();
+          if (s && typeof s === "object") {
+            if (s.checks && typeof s.checks === "object") b.checks = s.checks;
+            if (typeof s.termStep === "number") b.termStep = Math.max(0, Math.min(RM_TERM.length, Math.floor(s.termStep)));
+            if (s.prStatus === "approved" || s.prStatus === "merged") b.prStatus = s.prStatus;
+            if (typeof s.conflictChoice === "string") b.conflictChoice = s.conflictChoice;
+            b.conflictDone = !!s.conflictDone;
+          }
+          return b;
+        } catch (e) { return rmBlank(); }
+      }
+      var rmState = rmLoad();
+      var rmSaveTimer = null;
+      function rmSave() {
+        clearTimeout(rmSaveTimer);
+        rmSaveTimer = setTimeout(function () {
+          try { localStorage.setItem(RM_LS_KEY, JSON.stringify(rmState)); } catch (e) {}
+        }, 120);
+      }
+      var rmOpen = {};            // nhiệm vụ đang mở (chỉ trong phiên)
+      var rmTermLog = [];         // dòng lịch sử terminal mô phỏng (chỉ trong phiên)
+      var rmTermFeedback = null;  // {kind: good|wrong, text}
+      var rmTermInput = "";
+      var rmPrMsg = null;         // {kind, text}
+      var rmConflictMsg = null;   // {kind, text}
+      var rmResetArmed = false;
+
+      function rmCheck(i, j) {
+        var arr = rmState.checks[i];
+        return !!(arr && arr[j]);
+      }
+      function rmMissionDone(i) {
+        return RM_MISSIONS[i].checks.every(function (_, j) { return rmCheck(i, j); });
+      }
+      function rmTotals() {
+        var ticked = 0, total = 0, done = 0;
+        RM_MISSIONS.forEach(function (m, i) {
+          total += m.checks.length;
+          m.checks.forEach(function (_, j) { if (rmCheck(i, j)) ticked++; });
+          if (rmMissionDone(i)) done++;
+        });
+        return { ticked: ticked, total: total, done: done };
+      }
+
+      function rmTermHtml() {
+        var step = rmState.termStep;
+        var finished = step >= RM_TERM.length;
+        var h = '<div class="card"><h3 class="sec" style="margin-top:0">Mô phỏng terminal — từ init đến push, qua cả conflict</h3>' +
+          '<p class="lead">Gõ lệnh thật theo kịch bản ' + RM_TERM.length + ' bước. Sai không sao: đọc gợi ý rồi gõ lại. Chấm linh hoạt khoảng trắng, dấu nháy và hoa/thường. Đang ở bước <b>' + Math.min(step + 1, RM_TERM.length) + '/' + RM_TERM.length + '</b>' + (finished ? " — đã hoàn thành" : "") + '.</p>';
+        h += '<div class="term"><div class="who">ban@git-thuc-hanh: ~/git-practice</div>';
+        if (rmTermLog.length) h += '<p class="rm-term-log">' + rmTermLog.map(function (l) {
+          return l.cmd ? '<span class="rm-cmdline">$ ' + esc(l.cmd) + '</span>' : esc(l.text);
+        }).join("\n") + '</p>';
+        if (finished) {
+          h += '<p class="scen">Hoàn thành kịch bản: bạn đã init, commit, tạo branch, merge qua conflict và push lên GitHub (mô phỏng). Giờ làm thật theo 13 nhiệm vụ bên dưới.</p>';
+        } else {
+          h += '<p class="scen">' + esc(RM_TERM[step].ask) + '</p>' +
+            '<div class="inrow"><span class="prompt">$</span>' +
+            '<input id="rm-term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="gõ lệnh git…" value="' + esc(rmTermInput) + '" />' +
+            '<button class="btn primary" id="rm-term-check">Chạy</button></div>';
+        }
+        if (rmTermFeedback) h += '<div class="feedback show ' + rmTermFeedback.kind + '">' + rmTermFeedback.html + '</div>';
+        h += '</div>';
+        var graph = step === 0 ? "(chưa có repo — hãy bắt đầu bằng lệnh khởi tạo)" : RM_TERM[step - 1].graph;
+        h += '<div class="lbl2">Đồ thị commit hiện tại</div><div class="rm-graph">' + esc(graph) + '</div>' +
+          '<div class="btnrow"><button class="btn small" id="rm-term-reset">Làm lại từ đầu</button>' +
+          (finished ? "" : '<button class="btn small" id="rm-term-hint">Gợi ý</button>') + '</div></div>';
+        return h;
+      }
+
+      function rmPrHtml() {
+        var st = rmState.prStatus;
+        var pill = st === "merged" ? '<span class="pill done">Đã merge</span>'
+          : st === "approved" ? '<span class="pill doing">Đã approve — chờ merge</span>'
+          : '<span class="pill todo">Đang mở — chờ review</span>';
+        var h = '<div class="card"><h3 class="sec" style="margin-top:0">Mô phỏng Pull Request và conflict</h3>' +
+          '<p class="lead">Thẻ PR mẫu như trên GitHub thật: xem Files changed, đọc comment review, rồi Approve và Merge. Thử bấm Merge trước khi Approve để thấy vì sao quy trình chặn lại.</p>';
+        h += '<div class="rm-review"><b>PR #1: Thêm danh sách việc cần làm</b> ' + pill +
+          '<br/><span class="muted small">feature/them-todo muốn gộp vào main · tác giả: bạn · 1 commit</span></div>';
+        h += '<div class="lbl2">Files changed (1 file)</div><div class="rm-diff"><div class="rm-file">todo.md</div><pre>' +
+          esc(" # Việc cần làm\n") +
+          '<span class="rm-add">' + esc("+ - [ ] Học xong nhiệm vụ 10 (hạn: cuối tuần)") + '</span>\n' +
+          '<span class="rm-add">' + esc("+ - [ ] Nhờ bạn học review PR này") + '</span>\n' +
+          '<span class="rm-add">' + esc("+ - [ ] Merge và dọn branch") + '</span></pre></div>';
+        h += '<div class="lbl2">Comment review</div><div class="rm-review"><b>reviewer (bạn học):</b> Danh sách rõ rồi. Bạn bổ sung hạn chót cho mục đầu tiên được không? Còn lại mình duyệt.' +
+          '<br/><span class="muted small">Tác giả đã sửa và push commit mới — PR tự cập nhật, comment này đã được resolved.</span></div>';
+        h += '<div class="btnrow">' +
+          '<button class="btn navy" id="rm-pr-approve" ' + (st !== "open" ? "disabled" : "") + '>Approve</button>' +
+          '<button class="btn primary" id="rm-pr-merge" ' + (st === "merged" ? "disabled" : "") + '>Merge pull request</button>' +
+          '<button class="btn small" id="rm-pr-reset">Đặt lại PR mẫu</button></div>';
+        if (rmPrMsg) h += '<div class="rm-feedback show ' + rmPrMsg.kind + '">' + rmPrMsg.html + '</div>';
+        if (st === "merged") h += '<div class="okbox">PR đã merge vào main và branch feature/them-todo đã bị xóa trên GitHub. Việc còn lại ở máy: <code class="cmd">git switch main</code> rồi <code class="cmd">git pull</code> và <code class="cmd">git branch -d feature/them-todo</code> (nhiệm vụ 12).</div>';
+
+        h += '<h3 class="sec">Bài tập conflict: giữ bản nào?</h3>' +
+          '<p class="lead">Hai branch cùng sửa dòng tiêu đề của README.md. Đây là đoạn conflict Git để lại trong file. Chọn cách giải quyết rồi bấm Kiểm tra.</p>' +
+          '<div class="cmdblock">' + esc("<<<<<<< HEAD (main)\n# Git Practice - Bản B\n=======\n# Git Practice - Bản A\n>>>>>>> feature/doi-tieu-de") + '</div>';
+        var choices = [
+          ["ours", "Giữ bản của main: \"# Git Practice - Bản B\" (bỏ Bản A)"],
+          ["theirs", "Giữ bản của feature: \"# Git Practice - Bản A\" (bỏ Bản B)"],
+          ["both", "Gộp cả hai ý: \"# Git Practice - Bản A + B\" và xóa sạch dấu conflict"]
+        ];
+        h += '<div class="optlist">' + choices.map(function (c) {
+          return '<button class="btn rm-choice" data-roadmap-conflict="' + c[0] + '" aria-pressed="' + (rmState.conflictChoice === c[0]) + '">' + esc(c[1]) + '</button>';
+        }).join("") + '</div>';
+        h += '<div class="btnrow mt"><button class="btn primary" id="rm-conflict-check">Kiểm tra</button></div>';
+        if (rmConflictMsg) h += '<div class="rm-feedback show ' + rmConflictMsg.kind + '">' + rmConflictMsg.html + '</div>';
+        h += '</div>';
+        return h;
+      }
+
+      function rmMissionHtml(m, i) {
+        var done = rmMissionDone(i);
+        var ticked = m.checks.filter(function (_, j) { return rmCheck(i, j); }).length;
+        var h = '<details class="card rm-mission' + (done ? " done" : "") + '" data-roadmap-mission="' + i + '"' + (rmOpen[i] ? " open" : "") + '>' +
+          '<summary><span class="rm-num">' + (i + 1) + '</span><span class="rm-ttl">' + esc(m.title) + '</span>' +
+          '<span class="pill ' + (done ? "done" : ticked ? "doing" : "todo") + '">' + (done ? "Hoàn thành" : ticked + "/" + m.checks.length + " mục kiểm tra") + '</span></summary>' +
+          '<div class="rm-body">' +
+          '<p class="goal" style="margin-top:12px"><b>Mục tiêu:</b> ' + esc(m.goal) + '</p>' +
+          '<div class="lbl2">Lệnh mẫu — làm thật trên máy của bạn</div>' +
+          '<div class="copyrow"><div class="cmdblock">' + esc(m.cmds.join("\n")) + '</div>' +
+          '<button class="btn small" data-roadmap-copy="' + i + '">Sao chép</button></div>' +
+          '<div class="lbl2">Checklist tự kiểm tra — tick khi đã có bằng chứng thật</div>';
+        m.checks.forEach(function (c, j) {
+          h += '<label class="rm-check"><input type="checkbox" data-roadmap-check="' + i + ':' + j + '"' + (rmCheck(i, j) ? " checked" : "") + ' /><span>' + esc(c) + '</span></label>';
+        });
+        h += '<div class="rm-pitfall"><b>Lỗi thường gặp:</b> ' + esc(m.pitfall) + '</div>';
+        if (m.links && m.links.length) {
+          h += '<div class="rm-links">' + m.links.map(function (l) {
+            return '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0]) + ' ↗</a>';
+          }).join("") + '</div>';
+        }
+        h += '</div></details>';
+        return h;
+      }
+
+      function renderRoadmap() {
+        var t = rmTotals();
+        var h = '<h2 class="sec">Lộ trình thật — 13 nhiệm vụ từ init đến đóng góp open-source</h2>' +
+          '<p class="lead">Nguyên tắc "làm hai lần": tập an toàn trong mô phỏng bên dưới, rồi làm thật ngay trên repo <b>git-practice</b> của chính bạn với checklist nghiệm thu bằng output thật. Hoàn thành một nhiệm vụ = tick đủ checklist, không tính "đã đọc". Tiến độ lộ trình lưu riêng trên trình duyệt này, tách khỏi tiến độ bài tập/luyện lệnh/trắc nghiệm.</p>';
+        h += '<div class="card"><div class="btnrow" style="justify-content:space-between">' +
+          '<span class="rm-progress-num">' + pct(t.ticked, t.total) + '%</span>' +
+          '<span class="muted">Đã hoàn thành <b>' + t.done + '/' + RM_MISSIONS.length + ' nhiệm vụ</b> · ' + t.ticked + '/' + t.total + ' mục kiểm tra · terminal mô phỏng: bước ' + Math.min(rmState.termStep + (rmState.termStep >= RM_TERM.length ? 0 : 1), RM_TERM.length) + '/' + RM_TERM.length + (rmState.termStep >= RM_TERM.length ? " (xong)" : "") + '</span></div>' +
+          '<div class="bar' + (t.ticked === t.total ? " ok" : "") + '" style="margin-top:10px"><i style="width:' + pct(t.ticked, t.total) + '%"></i></div>' +
+          '<div class="btnrow mt">' + (rmResetArmed
+            ? '<span class="small">Xóa toàn bộ tiến độ lộ trình (checklist, terminal, PR mẫu)?</span><button class="btn danger small" id="rm-reset-yes">Xóa hết</button><button class="btn small" id="rm-reset-no">Huỷ</button>'
+            : '<button class="btn danger small" id="rm-reset">Đặt lại tiến độ lộ trình</button>') + '</div></div>';
+        h += rmTermHtml();
+        h += rmPrHtml();
+        h += '<h3 class="sec">13 nhiệm vụ làm thật</h3>' +
+          '<p class="lead">Mỗi nhiệm vụ khoảng 20–45 phút, repo luyện tập chỉ chứa file văn bản nhỏ (README.md, notes.md, todo.md) để tập trung vào Git. Bấm vào từng nhiệm vụ để mở lệnh mẫu và checklist.</p>';
+        RM_MISSIONS.forEach(function (m, i) { h += rmMissionHtml(m, i); });
+        el("tab-roadmap").innerHTML = h;
+        wireRoadmap();
+      }
+
+      function rmTermAccept(step, val) {
+        if (!val) return false;
+        if (step.accept.some(function (a) { return normCmd(a) === val; })) return true;
+        if (step.kind === "commit") return /^git commit -m .+/.test(val) || /^git commit --message .+/.test(val);
+        if (step.kind === "commitOrPlain") return /^git commit( -m .+)?$/.test(val);
+        if (step.kind === "remote") return val.indexOf("git remote add origin ") === 0 && val.indexOf("github.com") !== -1 && val.indexOf("git-practice") !== -1;
+        return false;
+      }
+      function rmTermSubmit() {
+        var step = rmState.termStep;
+        if (step >= RM_TERM.length) return;
+        var inp = el("rm-term-input");
+        var raw = inp ? inp.value : rmTermInput;
+        var val = normCmd(raw);
+        if (!val) {
+          rmTermFeedback = { kind: "wrong", html: "<b>Chưa gõ lệnh.</b> " + esc(RM_TERM[step].hint) };
+          renderRoadmap(); return;
+        }
+        if (rmTermAccept(RM_TERM[step], val)) {
+          rmTermLog.push({ cmd: raw.trim() });
+          RM_TERM[step].out.split("\n").forEach(function (l) { rmTermLog.push({ text: l }); });
+          rmState.termStep = step + 1;
+          rmTermInput = "";
+          rmTermFeedback = rmState.termStep >= RM_TERM.length
+            ? { kind: "good", html: "<b>Đúng — và đó là bước cuối.</b> Bạn đã đi trọn vòng init → branch → conflict → push trong mô phỏng." }
+            : { kind: "good", html: "<b>Đúng.</b> Đồ thị commit bên dưới đã cập nhật — sang bước tiếp theo." };
+          rmSave();
+        } else {
+          rmTermInput = raw;
+          rmTermFeedback = { kind: "wrong", html: "<b>Chưa đúng.</b> Gợi ý: " + esc(RM_TERM[step].hint) };
+        }
+        renderRoadmap();
+        var n = el("rm-term-input"); if (n) n.focus();
+      }
+
+      function wireRoadmap() {
+        document.querySelectorAll("[data-roadmap-mission]").forEach(function (d) {
+          d.addEventListener("toggle", function () {
+            rmOpen[parseInt(d.getAttribute("data-roadmap-mission"), 10)] = d.open;
+          });
+        });
+        document.querySelectorAll("[data-roadmap-check]").forEach(function (cb) {
+          cb.addEventListener("change", function () {
+            var p = cb.getAttribute("data-roadmap-check").split(":");
+            var i = parseInt(p[0], 10), j = parseInt(p[1], 10);
+            if (!Array.isArray(rmState.checks[i])) rmState.checks[i] = [];
+            rmState.checks[i][j] = cb.checked;
+            rmSave(); renderRoadmap();
+          });
+        });
+        document.querySelectorAll("[data-roadmap-copy]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var i = parseInt(b.getAttribute("data-roadmap-copy"), 10);
+            copyBlock("roadmap-" + i, RM_MISSIONS[i].cmds.join("\n"), b);
+          });
+        });
+        var chk = el("rm-term-check");
+        if (chk) chk.addEventListener("click", rmTermSubmit);
+        var inp = el("rm-term-input");
+        if (inp) {
+          inp.addEventListener("input", function () { rmTermInput = inp.value; });
+          inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") rmTermSubmit(); });
+        }
+        var hint = el("rm-term-hint");
+        if (hint) hint.addEventListener("click", function () {
+          rmTermFeedback = { kind: "wrong", html: "<b>Gợi ý:</b> " + esc(RM_TERM[rmState.termStep].hint) };
+          renderRoadmap();
+          var n = el("rm-term-input"); if (n) n.focus();
+        });
+        var treset = el("rm-term-reset");
+        if (treset) treset.addEventListener("click", function () {
+          rmState.termStep = 0; rmTermLog = []; rmTermInput = ""; rmTermFeedback = null;
+          rmSave(); renderRoadmap();
+        });
+        var appr = el("rm-pr-approve");
+        if (appr) appr.addEventListener("click", function () {
+          rmState.prStatus = "approved";
+          rmPrMsg = { kind: "good", html: "<b>Đã approve.</b> Reviewer đồng ý với thay đổi — giờ mới nên merge." };
+          rmSave(); renderRoadmap();
+        });
+        var merge = el("rm-pr-merge");
+        if (merge) merge.addEventListener("click", function () {
+          if (rmState.prStatus === "open") {
+            rmPrMsg = { kind: "warn", html: "<b>Chưa merge được theo quy trình nhóm:</b> PR chưa có ai approve. Hãy đọc Files changed, xử lý comment review, nhận Approve rồi mới Merge — đó là cách tránh đưa code chưa ai kiểm tra vào main." };
+          } else if (rmState.prStatus === "approved") {
+            rmState.prStatus = "merged";
+            rmPrMsg = { kind: "good", html: "<b>Đã merge vào main.</b> Branch feature/them-todo được xóa trên GitHub; nhớ pull về máy và dọn branch local (nhiệm vụ 12)." };
+            rmSave();
+          }
+          renderRoadmap();
+        });
+        var preset = el("rm-pr-reset");
+        if (preset) preset.addEventListener("click", function () {
+          rmState.prStatus = "open"; rmPrMsg = null; rmSave(); renderRoadmap();
+        });
+        document.querySelectorAll("[data-roadmap-conflict]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            rmState.conflictChoice = b.getAttribute("data-roadmap-conflict");
+            rmSave(); renderRoadmap();
+          });
+        });
+        var cchk = el("rm-conflict-check");
+        if (cchk) cchk.addEventListener("click", function () {
+          var c = rmState.conflictChoice;
+          if (!c) {
+            rmConflictMsg = { kind: "warn", html: "<b>Chưa chọn cách giải quyết.</b> Hãy chọn một trong ba phương án ở trên rồi kiểm tra." };
+          } else if (c === "both") {
+            rmState.conflictDone = true;
+            rmConflictMsg = { kind: "good", html: "<b>Đúng hướng.</b> Gộp ý của hai phía và xóa sạch dấu &lt;&lt;&lt;&lt;&lt;&lt;&lt;, =======, &gt;&gt;&gt;&gt;&gt;&gt;&gt; mới là giải quyết conflict thật sự. Sau đó chạy <code class=\"cmd\">git add README.md</code> rồi <code class=\"cmd\">git commit</code> để hoàn tất merge." };
+            rmSave();
+          } else {
+            rmConflictMsg = { kind: "wrong", html: "<b>Chưa tốt:</b> chọn nguyên một phía sẽ làm mất nội dung của phía kia. Trong thực tế, hãy đọc cả hai bản, gộp thành bản cuối đúng ý cả hai người, rồi xóa sạch dấu conflict trước khi git add." };
+          }
+          renderRoadmap();
+        });
+        var r = el("rm-reset");
+        if (r) r.addEventListener("click", function () { rmResetArmed = true; renderRoadmap(); });
+        var ry = el("rm-reset-yes");
+        if (ry) ry.addEventListener("click", function () {
+          rmState = rmBlank(); rmTermLog = []; rmTermInput = ""; rmTermFeedback = null;
+          rmPrMsg = null; rmConflictMsg = null; rmResetArmed = false;
+          try { localStorage.removeItem(RM_LS_KEY); } catch (e) {}
+          renderRoadmap();
+        });
+        var rn = el("rm-reset-no");
+        if (rn) rn.addEventListener("click", function () { rmResetArmed = false; renderRoadmap(); });
+      }
+
       /* ---------- Deploy guide ---------- */
       var WORKFLOW_YML = [
         "name: Deploy static site to GitHub Pages",
@@ -1092,12 +1590,14 @@
       /* ---------- Init ---------- */
       function renderAll() {
         renderChips();
+        renderRoadmap();
         renderDashboard();
         renderExercises();
         renderDrills();
         renderQuiz();
         renderDeploy();
       }
+      renderRoadmap(); // lộ trình render độc lập, kể cả khi ngân hàng JSON lỗi tải
       loadBank();
     </script>
   </body>
