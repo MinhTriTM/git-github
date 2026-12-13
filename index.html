@@ -5,31 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Web thực hành Git và GitHub: lộ trình thật 13 nhiệm vụ, 100 bài tập, 300 luyện lệnh, 600 trắc nghiệm, ôn câu sai và thi thử có giờ." />
-    <meta name="theme-color" content="#0e2c4e" />
+    <meta name="theme-color" content="#0057b8" />
     <link rel="icon" href="data:," />
     <title>Web Thực Hành Git &amp; GitHub</title>
     <style>
       :root {
-        --bg: #f4f6f8;
+        --bg: #eaf2f8;
         --surface: #ffffff;
-        --surface-2: #eef2f6;
-        --ink: #16283c;
-        --muted: #5b6d80;
-        --navy: #0e2c4e;
+        --surface-2: #e8f0f7;
+        --ink: #102a43;
+        --muted: #5d7488;
+        --navy: #0057b8;
         --navy-ink: #ffffff;
-        --accent: #e85d04;
-        --accent-soft: #fdeee1;
+        --accent: #e30613;
+        --accent-soft: #fde8ea;
         --ok: #177245;
         --ok-soft: #e2f3e9;
         --bad: #bf2f2f;
         --bad-soft: #fbe7e7;
         --warn: #9a6a00;
         --warn-soft: #fdf3d3;
-        --line: #d9e1e9;
+        --line: #d7e3ee;
         --term-bg: #0c1c2c;
         --term-ink: #dcebf8;
         --term-dim: #7e9ab2;
-        --shadow: 0 1px 3px rgba(14, 44, 78, .08);
+        --shadow: 0 6px 20px rgba(0, 65, 130, .08);
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -38,9 +38,9 @@
           --surface-2: #182c3d;
           --ink: #e4edf5;
           --muted: #9db1c4;
-          --navy: #1d4266;
-          --accent: #f07f22;
-          --accent-soft: #3a2712;
+          --navy: #2f7fd0;
+          --accent: #ff5a63;
+          --accent-soft: #3d1a1e;
           --ok: #4cc084;
           --ok-soft: #123325;
           --bad: #f08a8a;
@@ -63,28 +63,35 @@
       }
       button, select, input, textarea { font: inherit; color: inherit; }
       button, select, summary { min-height: 40px; }
-      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 16px 64px; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 16px 64px; }
 
       /* ---------- Header stats ---------- */
       .statsbar {
-        background: var(--navy);
-        color: var(--navy-ink);
-        margin: 0 -16px;
-        padding: 18px 16px 16px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        padding: 20px 22px 18px;
       }
-      .statsbar h1 { font-size: 22px; line-height: 1.25; margin: 0 0 4px; font-weight: 700; }
-      .statsbar .sub { margin: 0 0 14px; font-size: 14px; opacity: .85; }
+      .brandrow { display: flex; gap: 12px; align-items: center; }
+      .brandmark { flex: none; width: 40px; height: 40px; }
+      .statsbar h1 { font-size: 24px; line-height: 1.2; margin: 0; font-weight: 800; letter-spacing: -.01em; }
+      .statsbar .kicker { margin: 2px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+      .statsbar .sub { margin: 12px 0 14px; font-size: 14.5px; color: var(--muted); }
+      .statsbar .sub a { color: var(--navy); }
       .chips { display: flex; flex-wrap: wrap; gap: 8px; }
       .chip {
-        background: rgba(255,255,255,.12);
-        border: 1px solid rgba(255,255,255,.25);
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        color: var(--ink);
         border-radius: 999px;
         padding: 6px 14px;
         font-size: 14px;
         min-height: 36px;
         display: inline-flex; align-items: center; gap: 6px;
       }
-      .chip b { font-size: 16px; }
+      .chip b { font-size: 17px; color: var(--navy); }
       .chip button {
         background: none; border: none; color: inherit; cursor: pointer;
         padding: 0; min-height: 0; font: inherit; display: inline-flex; align-items: center; gap: 6px;
@@ -98,18 +105,20 @@
         background: var(--bg);
       }
       nav.tabs button {
-        border: 1px solid var(--line);
-        background: var(--surface);
+        border: 1px solid transparent;
+        background: var(--surface-2);
+        color: var(--muted);
         border-radius: 999px;
-        padding: 8px 18px;
+        padding: 9px 20px;
         cursor: pointer;
-        font-weight: 600;
-        box-shadow: var(--shadow);
+        font-weight: 700;
       }
+      nav.tabs button:hover { color: var(--navy); }
       nav.tabs button[aria-selected="true"] {
-        background: var(--accent);
-        border-color: var(--accent);
+        background: var(--navy);
+        border-color: var(--navy);
         color: #fff;
+        box-shadow: var(--shadow);
       }
       section.tab { display: none; padding-top: 10px; }
       section.tab.active { display: block; }
@@ -121,18 +130,19 @@
       .card {
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 16px;
+        border-radius: 20px;
+        padding: 20px;
         box-shadow: var(--shadow);
         margin-bottom: 14px;
       }
-      .bar { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+      .bar { height: 12px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
       .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width .3s ease; }
       .bar.ok > i { background: var(--ok); }
       .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
       @media (max-width: 720px) { .grid3 { grid-template-columns: 1fr; } }
       .statcard { text-align: left; cursor: pointer; width: 100%; }
-      .statcard .num { font-size: 30px; font-weight: 700; line-height: 1.1; color: var(--navy); }
+      .statcard .num { font-size: 38px; font-weight: 800; line-height: 1.05; color: var(--navy); letter-spacing: -.02em; }
+      .grid3 .statcard:nth-child(2) .num { color: var(--accent); }
       @media (prefers-color-scheme: dark) { .statcard .num { color: var(--ink); } }
       .statcard .lbl { color: var(--muted); font-size: 14px; margin-top: 2px; }
       .partrow { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
@@ -140,6 +150,16 @@
       .partrow .bar { grid-column: 1 / -1; }
       .partrow .cnt { color: var(--muted); font-size: 14px; white-space: nowrap; }
       .nextcard { border-left: 6px solid var(--accent); }
+      .hero { background: linear-gradient(135deg, #0057b8, #004a9e); color: #fff; border: none; border-radius: 24px; padding: 28px; }
+      .hero h2 { font-size: 32px; line-height: 1.15; margin: 0 0 8px; font-weight: 800; letter-spacing: -.01em; }
+      .hero p { margin: 0 0 18px; font-size: 16.5px; opacity: .92; max-width: 560px; }
+      .hero .btn { background: #fff; border-color: #fff; color: #0057b8; }
+      .quickgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+      @media (max-width: 720px) { .quickgrid { grid-template-columns: 1fr; } .hero { padding: 22px; } .hero h2 { font-size: 26px; } }
+      .quickcard { display: flex; gap: 14px; align-items: center; text-align: left; cursor: pointer; width: 100%; margin-bottom: 0; }
+      .quickcard .ic { flex: none; width: 52px; height: 52px; border-radius: 999px; background: var(--surface-2); color: var(--navy); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; }
+      .quickcard .qt { font-weight: 800; font-size: 17px; display: block; }
+      .quickcard .qs { color: var(--muted); font-size: 14px; display: block; margin-top: 2px; }
       .nextcard .t { font-size: 18px; font-weight: 700; margin: 2px 0 4px; }
       .nextcard .g { color: var(--muted); margin: 0 0 12px; }
 
@@ -147,8 +167,8 @@
       .btn {
         border: 1px solid var(--line);
         background: var(--surface);
-        border-radius: 10px;
-        padding: 8px 16px;
+        border-radius: 999px;
+        padding: 9px 20px;
         cursor: pointer;
         font-weight: 600;
         display: inline-flex; align-items: center; gap: 8px;
@@ -161,11 +181,11 @@
       .btnrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
       select.count {
         border: 1px solid var(--line); background: var(--surface);
-        border-radius: 10px; padding: 8px 10px; font-weight: 600;
+        border-radius: 999px; padding: 8px 14px; font-weight: 600;
       }
       input.search {
         width: 100%; border: 1px solid var(--line); background: var(--surface);
-        border-radius: 10px; padding: 10px 14px; min-height: 44px;
+        border-radius: 14px; padding: 10px 16px; min-height: 44px;
       }
       textarea.note {
         width: 100%; border: 1px solid var(--line); background: var(--surface);
@@ -229,7 +249,7 @@
       /* ---------- Drill / quiz ---------- */
       .term {
         background: var(--term-bg); color: var(--term-ink);
-        border-radius: 14px; padding: 18px; margin-bottom: 14px;
+        border-radius: 20px; padding: 20px; margin-bottom: 14px;
       }
       .term .who { color: var(--term-dim); font-family: ui-monospace, Consolas, monospace; font-size: 13px; margin-bottom: 8px; }
       .term .scen { font-size: 17px; margin: 0 0 14px; }
@@ -249,7 +269,7 @@
       .optlist { display: grid; gap: 10px; margin-top: 12px; }
       .optbtn {
         text-align: left; border: 1px solid var(--line); background: var(--surface);
-        border-radius: 12px; padding: 12px 16px; cursor: pointer; min-height: 48px; width: 100%;
+        border-radius: 16px; padding: 13px 18px; cursor: pointer; min-height: 48px; width: 100%;
       }
       .optbtn:disabled { cursor: default; opacity: 1; }
       .optbtn.right { border-color: var(--ok); background: var(--ok-soft); font-weight: 700; }
@@ -291,7 +311,7 @@
       }
 
       /* ---------- Roadmap (Lộ trình thật) ---------- */
-      .rm-progress-num { font-size: 30px; font-weight: 700; line-height: 1.1; color: var(--navy); }
+      .rm-progress-num { font-size: 38px; font-weight: 800; line-height: 1.1; color: var(--navy); }
       @media (prefers-color-scheme: dark) { .rm-progress-num { color: var(--ink); } }
       .rm-mission { padding: 0; overflow: hidden; }
       .rm-mission summary {
@@ -352,7 +372,7 @@
       .cs-cat { padding: 7px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 13.5px; font-weight: 600; }
       .cs-cat.active { background: var(--navy); color: var(--navy-ink); border-color: var(--navy); }
       .cs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px,100%), 1fr)); gap: 14px; }
-      .cs-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow); }
+      .cs-item { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow); }
       .cs-item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
       .cs-badge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
       .cs-desc { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.45; }
@@ -362,8 +382,11 @@
     <a class="skiplink" href="#tab-dashboard">Bỏ qua tới nội dung</a>
     <div class="wrap">
       <header class="statsbar">
-        <h1>Thực hành Git &amp; GitHub</h1>
-        <p class="sub">Lộ trình thật 13 nhiệm vụ · 100 bài tập · 300 luyện lệnh · 600 trắc nghiệm · ôn câu sai · thi thử có giờ · tra cứu nhanh · <a href="slides.html" style="color:inherit;font-weight:700">slide báo cáo 86 trang</a>. Tiến độ lưu trên trình duyệt này.</p>
+        <div class="brandrow">
+          <svg class="brandmark" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 8v24M12 20c8 0 6-8 14-9" fill="none" stroke="#0057b8" stroke-width="3.5" stroke-linecap="round"/><circle cx="12" cy="8" r="5" fill="#0057b8"/><circle cx="12" cy="32" r="5" fill="#0057b8"/><circle cx="28" cy="11" r="5" fill="#e30613"/></svg>
+          <div><h1>Git &amp; GitHub</h1><p class="kicker">Thực hành tương tác</p></div>
+        </div>
+        <p class="sub">Lộ trình thật 13 nhiệm vụ · 100 bài tập · 300 luyện lệnh · 600 trắc nghiệm · ôn câu sai · thi thử có giờ · tra cứu nhanh · <a href="slides.html" style="color:inherit;font-weight:700">slide báo cáo 86 trang</a>. <b>Tiến độ tự lưu trên chính máy/trình duyệt này</b> (mỗi máy một bản riêng, không đồng bộ sang máy khác).</p>
         <div class="chips" id="chips"></div>
       </header>
 
@@ -410,9 +433,22 @@
           .then(function (data) {
             if (!data || !Array.isArray(data.exercises) || !Array.isArray(data.appendix) || !Array.isArray(data.drills) || !Array.isArray(data.quiz)) throw new Error("JSON sai cấu trúc");
             buildBank(data);
+            restoreSessions();
             renderAll();
           })
           .catch(function () { showLoadError(); });
+      }
+      function restoreSessions() {
+        if (state.drillSession && state.drillSession.order.every(function (i) { return i >= 0 && i < DRILLS.length; })) {
+          drillSession = state.drillSession;
+        }
+        if (state.quizSession && state.quizSession.order.every(function (o) { return o && o.qi >= 0 && o.qi < QUIZ.length; })) {
+          quizSession = state.quizSession; quizSession.timer = null;
+          if (quizSession.mode === "exam" && !quizSession.finished) {
+            if (quizSession.deadline <= Date.now()) { finishQuiz(); }
+            else { quizSession.timer = setInterval(tickQuizTimer, 500); }
+          }
+        }
       }
       function showLoadError() {
         el("tab-dashboard").innerHTML =
@@ -434,7 +470,9 @@
           quizWrong: {},           // idx -> {wrong, correct} để ôn câu sai
           settings: { exBatchSize: 5, drillCount: 10, quizCount: 10 },
           batch: null,             // {ids:[idx]}
-          exView: "batch"
+          exView: "batch",
+          drillSession: null,      // lượt luyện lệnh đang dở (khôi phục khi mở lại)
+          quizSession: null        // lượt trắc nghiệm/thi thử đang dở, gồm hạn giờ thi
         };
       }
       function loadState() {
@@ -450,16 +488,26 @@
           if (s.settings) { for (var k in b.settings) if (s.settings[k] != null) b.settings[k] = s.settings[k]; }
           b.batch = s.batch || null;
           b.exView = s.exView === "all" ? "all" : "batch";
+          if (s.drillSession && Array.isArray(s.drillSession.order)) b.drillSession = s.drillSession;
+          if (s.quizSession && Array.isArray(s.quizSession.order)) b.quizSession = s.quizSession;
           return b;
         } catch (e) { return blankState(); }
       }
-      var saveTimer = null;
-      function save() {
-        clearTimeout(saveTimer);
-        saveTimer = setTimeout(function () {
-          try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
-        }, 120);
+      function syncSessions() {
+        try { state.drillSession = (typeof drillSession !== "undefined" && drillSession) ? drillSession : null; } catch (e) {}
+        try {
+          if (typeof quizSession !== "undefined" && quizSession && !quizSession.finished) {
+            var q = {}; for (var k in quizSession) if (k !== "timer") q[k] = quizSession[k];
+            state.quizSession = q;
+          } else state.quizSession = null;
+        } catch (e) {}
       }
+      function save() {
+        syncSessions();
+        try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+      window.addEventListener("pagehide", save);
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") save(); });
       function exState(i) {
         if (!state.exercises[i]) state.exercises[i] = { status: "todo", steps: [], note: "" };
         return state.exercises[i];
@@ -571,7 +619,7 @@
           ["5 lượt trắc nghiệm", state.quizAttempts.length >= 5]
         ];
         var got = list.filter(function (b) { return b[1]; }).length;
-        return '<div class="card"><h3 class="sec" style="margin-top:0">Thành tích ' + got + '/' + list.length + '</h3><div class="badges">' +
+        return '<div class="card" id="badges-card"><h3 class="sec" style="margin-top:0">Thành tích ' + got + '/' + list.length + '</h3><div class="badges">' +
           list.map(function (b) { return '<span class="badge ' + (b[1] ? "got" : "locked") + '">' + (b[1] ? "✓ " : "") + esc(b[0]) + '</span>'; }).join("") +
           '</div></div>';
       }
@@ -587,6 +635,16 @@
         var t = totals();
         var nx = nextExercise();
         var h = "";
+        var wrongTotal = missedDrills().length + missedQuiz().length;
+        h += '<div class="card hero"><h2>Học Git bằng cách làm thật</h2>' +
+          '<p>Thử sai an toàn trên web, rồi làm lại trên Git và GitHub thật — 13 nhiệm vụ lộ trình, 1.000 mục luyện tập.</p>' +
+          '<button class="btn" data-goto="roadmap">Tiếp tục lộ trình ›</button></div>';
+        h += '<div class="quickgrid">' +
+          '<button class="card quickcard" id="quick-review"><span class="ic">R</span><span><span class="qt">Ôn câu sai</span><span class="qs">' + wrongTotal + ' câu cần xem lại</span></span></button>' +
+          '<button class="card quickcard" id="quick-exam"><span class="ic">15</span><span><span class="qt">Thi thử</span><span class="qs">20 câu · 15 phút</span></span></button>' +
+          '<button class="card quickcard" id="quick-badges"><span class="ic">A+</span><span><span class="qt">Thành tích</span><span class="qs">12 mốc để mở khóa</span></span></button>' +
+          '<button class="card quickcard" id="quick-guide"><span class="ic">GV</span><span><span class="qt">Hướng dẫn giáo viên</span><span class="qs">Giao bài &amp; theo dõi</span></span></button>' +
+          '</div>';
         if (nx >= 0) {
           h += '<div class="card nextcard"><div class="lbl2" style="margin-top:0">Bài nên làm tiếp theo</div>' +
             '<div class="t">' + esc(EXERCISES[nx].item.title) + '</div>' +
@@ -654,7 +712,7 @@
           '<div class="btnrow"><button class="btn navy" id="dash-review-drills" ' + (md.length ? "" : "disabled") + '>Ôn lệnh chưa đúng</button>' +
           '<button class="btn navy" id="dash-review-quiz" ' + (mq.length ? "" : "disabled") + '>Ôn trắc nghiệm hay sai</button>' +
           '<button class="btn primary" id="dash-exam">Thi thử 20 câu · 15 phút</button></div></div>';
-        h += '<div class="card"><details class="guide"><summary>Hướng dẫn giáo viên / người hướng dẫn</summary>' +
+        h += '<div class="card"><details class="guide" id="teacher-guide"><summary>Hướng dẫn giáo viên / người hướng dẫn</summary>' +
           '<ul class="tight"><li>Cho lớp làm <b>Lộ trình thật</b> theo thứ tự 13 nhiệm vụ, mỗi nhiệm vụ làm hai lần: thử trên web rồi làm lại trên Git/GitHub thật, tick đủ 3 tiêu chí mới qua nhiệm vụ sau.</li>' +
           '<li>Bài tập theo lượt 5 bài/tuần; luyện lệnh 10 câu đầu giờ; trắc nghiệm dùng chế độ thi thử 20 câu 15 phút để kiểm tra nhanh.</li>' +
           '<li>Thu tiến độ: học viên bấm <b>Xuất tiến độ (JSON)</b> ở dưới và nộp file; giáo viên nhập file để xem Dashboard của từng em.</li>' +
@@ -662,7 +720,7 @@
 
         // Data management
         h += '<div class="card"><h3 class="sec" style="margin-top:0">Dữ liệu tiến độ</h3>' +
-          '<p class="lead">Tiến độ nằm trong localStorage của trình duyệt này, theo từng tên miền — mỗi tên miền một bản riêng, không tự đồng bộ. Dùng Xuất / Nhập để mang tiến độ sang máy hoặc tên miền khác.</p>' +
+          '<p class="lead">Tiến độ (lộ trình, bài tập, luyện lệnh, trắc nghiệm, câu sai, thi thử đang dở, thành tích) tự lưu ngay vào bộ nhớ trình duyệt <b>trên chính máy này</b> — mỗi máy, mỗi trình duyệt một bản riêng, đóng trang mở lại vẫn còn. Xóa dữ liệu duyệt web sẽ mất tiến độ; dùng <b>Xuất tiến độ</b> để sao lưu hoặc mang sang máy khác.</p>' +
           '<div class="btnrow"><button class="btn" id="btn-export">Xuất tiến độ (JSON)</button>' +
           '<button class="btn" id="btn-import">Nhập tiến độ</button>' +
           '<input type="file" id="file-import" accept="application/json,.json" class="hidden" />' +
@@ -678,13 +736,22 @@
         var rd = el("dash-review-drills"); if (rd) rd.addEventListener("click", function () { startDrillReview(); goTab("drills"); });
         var rq = el("dash-review-quiz"); if (rq) rq.addEventListener("click", function () { startQuizReview(); goTab("quiz"); });
         var ex = el("dash-exam"); if (ex) ex.addEventListener("click", function () { startQuiz("exam"); goTab("quiz"); });
+        var qr = el("quick-review"); if (qr) qr.addEventListener("click", function () {
+          if (missedDrills().length) { startDrillReview(); goTab("drills"); }
+          else if (missedQuiz().length) { startQuizReview(); goTab("quiz"); }
+          else goTab("drills");
+        });
+        var qe = el("quick-exam"); if (qe) qe.addEventListener("click", function () { startQuiz("exam"); goTab("quiz"); });
+        var qb = el("quick-badges"); if (qb) qb.addEventListener("click", function () { var c = el("badges-card"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); });
+        var qg = el("quick-guide"); if (qg) qg.addEventListener("click", function () { var g = el("teacher-guide"); if (g) { g.open = true; g.scrollIntoView({ behavior: "smooth", block: "start" }); } });
         el("btn-export").addEventListener("click", exportProgress);
         el("btn-import").addEventListener("click", function () { el("file-import").click(); });
         el("file-import").addEventListener("change", importProgress);
         el("btn-reset").addEventListener("click", askReset);
       }
       function exportProgress() {
-        var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        syncSessions(); var out = {}; for (var k in state) out[k] = state[k]; try { out.roadmap = rmState; } catch (e) {}
+        var blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
         var a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
         a.download = "tien-do-git-github.json";
@@ -706,8 +773,12 @@
             b.quizWrong = s.quizWrong || {};
             b.batch = s.batch || null;
             b.exView = s.exView === "all" ? "all" : "batch";
+            if (s.drillSession && Array.isArray(s.drillSession.order)) b.drillSession = s.drillSession;
+            if (s.quizSession && Array.isArray(s.quizSession.order)) b.quizSession = s.quizSession;
             if (s.settings) { for (var k in b.settings) if (s.settings[k] != null) b.settings[k] = s.settings[k]; }
-            state = b; save(); renderAll();
+            state = b; drillSession = null; quizSession = null;
+            if (s.roadmap && typeof s.roadmap === "object") { try { rmState = s.roadmap; rmSave(); } catch (e) {} }
+            restoreSessions(); save(); renderAll();
             el("data-msg").textContent = "Đã nhập tiến độ từ file.";
           } catch (e) { el("data-msg").textContent = "File không hợp lệ — không nhập được."; }
         };
@@ -716,13 +787,14 @@
       }
       function askReset() {
         el("reset-wrap").innerHTML =
-          '<span class="small" style="margin-right:8px">Xoá hết tiến độ bài tập, luyện lệnh và lịch sử trắc nghiệm?</span>' +
+          '<span class="small" style="margin-right:8px">Xoá hết tiến độ trên máy này (lộ trình, bài tập, luyện lệnh, trắc nghiệm, thi thử)?</span>' +
           '<button class="btn danger small" id="btn-reset-yes">Xoá hết</button> ' +
           '<button class="btn small" id="btn-reset-no">Huỷ</button>';
         el("btn-reset-yes").addEventListener("click", function () {
           state = blankState();
-          try { localStorage.removeItem(LS_KEY); } catch (e) {}
+          try { localStorage.removeItem(LS_KEY); localStorage.removeItem(RM_LS_KEY); } catch (e) {}
           drillSession = null; quizSession = null;
+          try { rmState = rmBlank(); } catch (e) {}
           renderAll();
         });
         el("btn-reset-no").addEventListener("click", renderDashboard);
@@ -937,7 +1009,7 @@
         });
         el("drill-start").addEventListener("click", function () {
           drillSession = { order: sampleIndices(DRILLS.length, state.settings.drillCount), pos: 0, score: 0, answered: false, wasCorrect: false, showHint: false };
-          renderDrills();
+          save(); renderDrills();
           var inp = el("drill-input"); if (inp) inp.focus();
         });
         var rv = el("drill-review");
@@ -948,7 +1020,7 @@
         var ids = missedDrills();
         if (!ids.length) return;
         drillSession = { order: shuffle(ids).slice(0, 20), pos: 0, score: 0, answered: false, wasCorrect: false, showHint: false, review: true };
-        renderDrills();
+        save(); renderDrills();
         var inp = el("drill-input"); if (inp) inp.focus();
       }
       function drillSessionHtml() {
@@ -990,7 +1062,7 @@
         var again = el("drill-again");
         if (again) again.addEventListener("click", function () {
           drillSession = { order: sampleIndices(DRILLS.length, state.settings.drillCount), pos: 0, score: 0, answered: false, wasCorrect: false, showHint: false };
-          renderDrills();
+          save(); renderDrills();
         });
         var dash = el("drill-to-dash");
         if (dash) dash.addEventListener("click", function () { renderDashboard(); goTab("dashboard"); });
@@ -1003,7 +1075,7 @@
         var nxt = el("drill-next");
         if (nxt) nxt.addEventListener("click", function () {
           drillSession.pos++; drillSession.answered = false; drillSession.wasCorrect = false; drillSession.showHint = false;
-          renderDrills();
+          save(); renderDrills();
           var i2 = el("drill-input"); if (i2) i2.focus();
         });
       }
@@ -1066,7 +1138,7 @@
           pos: 0, score: 0, picked: -1, finished: false,
           deadline: mode === "exam" ? Date.now() + 15 * 60 * 1000 : 0, timer: null
         };
-        renderQuiz();
+        save(); renderQuiz();
         if (mode === "exam") {
           quizSession.timer = setInterval(tickQuizTimer, 500);
           tickQuizTimer();
@@ -1144,6 +1216,7 @@
         if (s.mode !== "exam" && s.picked >= 0) return;
         if (oi < 0 || oi >= s.order[s.pos].options.length) return;
         s.picked = oi;
+        if (s.mode === "exam") save();
         if (s.mode !== "exam") {
           var cur = s.order[s.pos];
           var ok = cur.options[oi].t === cur.correctText;
@@ -1176,7 +1249,7 @@
           }
           s.pos++; s.picked = -1;
           if (s.pos >= s.order.length) { finishQuiz(); return; }
-          renderQuiz();
+          save(); renderQuiz();
           if (s.mode === "exam") tickQuizTimer();
         });
       }
@@ -1350,13 +1423,10 @@
         } catch (e) { return rmBlank(); }
       }
       var rmState = rmLoad();
-      var rmSaveTimer = null;
       function rmSave() {
-        clearTimeout(rmSaveTimer);
-        rmSaveTimer = setTimeout(function () {
-          try { localStorage.setItem(RM_LS_KEY, JSON.stringify(rmState)); } catch (e) {}
-        }, 120);
+        try { localStorage.setItem(RM_LS_KEY, JSON.stringify(rmState)); } catch (e) {}
       }
+      window.addEventListener("pagehide", rmSave);
       var rmOpen = {};            // nhiệm vụ đang mở (chỉ trong phiên)
       var rmTermLog = [];         // dòng lịch sử terminal mô phỏng (chỉ trong phiên)
       var rmTermFeedback = null;  // {kind: good|wrong, text}
